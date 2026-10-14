@@ -1,117 +1,144 @@
 # Você Está Comendo Bem?
 
-Projeto de protótipo web para explorar alimentos e suas informações nutricionais e visualizar uma estrutura de cardápios. A versão atual funciona inteiramente no navegador, com dados de demonstração definidos no próprio front-end.
+Protótipo de aplicação web para consultar informações nutricionais de alimentos e organizar alimentos em refeições. O projeto está em desenvolvimento e, no estado atual, funciona como uma experiência front-end com dados de demonstração.
 
-> **Estado do projeto:** protótipo front-end. A API, o banco de dados e a persistência ainda não estão conectados à interface.
+> **Estado atual:** as páginas e cálculos demonstrativos executam no navegador. O backend, a API, o banco de dados e a persistência ainda não estão conectados à interface.
 
-## Funcionalidades disponíveis
+## Resumo
+
+O projeto apresenta uma página inicial com busca de alimentos, uma tela para consultar e filtrar alimentos por nome e categoria e uma área para visualizar cardápios diários, semanais ou mensais. A consulta nutricional usa um conjunto de três exemplos; o montador de cardápios mantém outro conjunto de quatro exemplos. Na visualização semanal, é possível escolher alimento, quantidade, dia e refeição, adicionar o alimento à tabela, removê-lo clicando nele e atualizar os totais semanais de energia, proteínas, carboidratos e fibras.
+
+## Objetivos
+
+- Facilitar a consulta e a exploração de alimentos e informações nutricionais.
+- Organizar alimentos em refeições e visualizar estruturas de cardápio em diferentes períodos.
+- Demonstrar cálculos de nutrientes conforme a quantidade escolhida.
+- Evoluir a aplicação para usar dados centralizados, API e banco de dados.
+- Desenvolver o projeto gradualmente como prática de desenvolvimento web.
+
+## Funcionalidades implementadas
 
 ### Página inicial
 
-- Apresenta o propósito do projeto e categorias alimentares.
-- Permite procurar um alimento pelo nome completo usando a lista de sugestões, o botão **Pesquisar** ou a tecla **Enter**.
-- Ao encontrar o alimento, abre uma janela com categoria, energia, proteínas, carboidratos e fibras por 100 g.
-- A lista da página inicial contém arroz branco cozido, banana prata e ovo de galinha. Os cards de categoria são apenas informativos.
+- Apresenta o propósito do projeto e categorias alimentares informativas.
+- Permite pesquisar arroz branco cozido, banana prata e ovo de galinha.
+- Abre os detalhes ao selecionar o nome sugerido, clicar em **Pesquisar** ou pressionar **Enter**. A busca exige o nome completo; a comparação ignora os emojis dos nomes.
+- Exibe categoria, energia, proteínas, carboidratos e fibras por 100 g.
 
 ### Consulta de alimentos
 
-- Exibe três alimentos de demonstração: arroz branco cozido, banana prata e ovo de galinha.
-- Filtra os cards enquanto o usuário digita e permite restringi-los por categoria.
-- Abre os detalhes nutricionais pelo botão **Ver detalhes** em cada card.
-- Fecha a janela de detalhes pelo botão **X** ou clicando fora dela.
+- Exibe cards para arroz branco cozido, banana prata e ovo de galinha.
+- Filtra os cards em tempo real por parte do nome e por categoria.
+- Abre detalhes nutricionais pelo botão **Ver detalhes** e fecha a janela pelo botão **X** ou clicando fora dela.
+- O botão **Pesquisar** desta página não possui ação própria; a filtragem é feita enquanto o texto é digitado.
 
-O campo de texto e o seletor de categoria atualizam os resultados automaticamente. O botão **Pesquisar** desta página ainda não tem uma ação associada.
+### Montador de cardápios
 
-### Visualização de cardápios
+- Alterna entre visualizações diária, semanal e mensal.
+- Gera uma tabela diária com cinco refeições, uma tabela semanal com sete dias e cinco refeições por dia e uma estrutura mensal com quatro semanas.
+- Mantém quatro alimentos de demonstração próprios: arroz integral, feijão preto, peito de frango e salada verde.
+- Na visualização semanal, permite selecionar um alimento pelo nome, informar quantidade em gramas, escolher dia e refeição e adicioná-lo à célula correspondente.
+- Calcula proporcionalmente os nutrientes do alimento selecionado em relação aos valores cadastrados para 100 g.
+- Permite remover um alimento da tabela clicando sobre ele e atualiza os totais semanais.
 
-A página **Cardápio** permite escolher uma visualização diária, semanal ou mensal:
+**Limitações do cardápio:** os totais exibidos são calculados sobre a tabela semanal. A inclusão não está conectada corretamente à tabela diária, que não tem células identificadas por dia, nem à estrutura mensal, cujas células de semanas diferentes não são distinguidas. Os totais diário e mensal, o veredito, os dados corporais e os gráficos aparecem como espaços reservados e não são calculados. Os dados do cardápio existem apenas enquanto a página está aberta.
 
-- **Diária:** cria uma tabela com cinco refeições — café da manhã, almoço, lanche da tarde, jantar e ceia.
-- **Semanal:** cria uma tabela para os sete dias da semana, com as mesmas cinco refeições.
-- **Mensal:** cria quatro tabelas semanais, também com sete dias e cinco refeições por dia.
-- O campo de busca de alimentos usa um conjunto separado de quatro exemplos: arroz integral, feijão preto, peito de frango e salada verde. Ao escolher um alimento e clicar em **Adicionar Alimento**, é possível abrir uma janela com seus dados e informar uma quantidade em gramas.
+## Funções principais
 
-**Limite atual:** a seleção ainda não insere o alimento em uma refeição. Ao confirmar, o sistema valida se a quantidade é positiva, registra alimento e quantidade apenas no console do navegador e fecha a janela. As tabelas, os totais de nutrientes, o veredito, os dados corporais e os gráficos ainda não são calculados ou preenchidos automaticamente.
+- `filtrarAlimentos()` em `frontend/js/alimentos.js`: combina o texto digitado com a categoria selecionada e mostra ou oculta os cards.
+- `buscarEAbrirModal()` em `frontend/js/modalIndex.js`: procura o alimento da página inicial e abre os detalhes quando encontra uma correspondência.
+- `exibirModal()` e `esconderModal()` em `frontend/js/modalIndex.js`: preenchem e controlam a janela de detalhes da página inicial.
+- `criarTabelaDiaria()`, `criarTabelaSemanal()` e `criarCardapioMensal()` em `frontend/js/cardapio.js`: constroem as tabelas das visualizações do cardápio.
+- `calcularNutrientesDia(celula)` em `frontend/js/contascardapio.js`: soma os nutrientes dos alimentos existentes em uma célula de refeição.
+- `calcularNutrientesSemana(tabela)` em `frontend/js/contascardapio.js`: percorre as células identificadas da tabela semanal e soma os nutrientes.
 
 ## Como executar
 
-O front-end não requer instalação de dependências. Para abrir as páginas e manter os caminhos de navegação funcionando, inicie um servidor HTTP na pasta raiz do projeto:
+Não há dependências de front-end para instalar. Como a página de cardápio usa módulos JavaScript, abra o projeto por um servidor HTTP, não diretamente pelo caminho `file://`.
 
-1. Abra um terminal na pasta do projeto.
-2. Execute `python -m http.server 5500`.
-3. Acesse `http://localhost:5500/frontend/index.html` no navegador.
+1. Abra um terminal na pasta raiz do projeto.
+2. Inicie o servidor:
 
-As outras páginas podem ser abertas diretamente em `http://localhost:5500/frontend/alimentos.html` e `http://localhost:5500/frontend/cardapio.html`.
+	```bash
+	python -m http.server 5500
+	```
 
-## Organização e funcionamento técnico
+3. Acesse as páginas no navegador:
 
-O protótipo é composto por páginas HTML, estilos CSS e JavaScript sem framework. O navegador carrega os arquivos estáticos; não há chamadas a uma API nem gravação de dados entre sessões.
+	- Início: `http://localhost:5500/frontend/index.html`
+	- Alimentos: `http://localhost:5500/frontend/alimentos.html`
+	- Cardápio: `http://localhost:5500/frontend/cardapio.html`
 
-- Na página inicial, `frontend/js/dados.js` fornece os três registros demonstrativos e `frontend/js/modalIndex.js` trata a busca e a janela de detalhes.
-- Na página de alimentos, os cards são escritos em `frontend/alimentos.html`; `frontend/js/alimentos.js` aplica os filtros e `frontend/js/modal.js` preenche a janela com os dados correspondentes de `dados.js`. Para acrescentar um alimento nessa página, é necessário manter o card e o objeto de dados sincronizados.
-- Na página de cardápio, `frontend/js/cardapio.js` contém um conjunto próprio de quatro alimentos, controla a abertura das visualizações e monta as tabelas dinamicamente. Esse conjunto é independente dos três registros usados na consulta de alimentos.
-- `frontend/css/style.css` concentra o visual das páginas e inclui regras responsivas para telas menores.
+Para encerrar o servidor, pressione `Ctrl+C` no terminal em que ele está rodando.
 
-## Estrutura do repositório
+## Tecnologias
+
+- **HTML5** para as páginas e sua estrutura.
+- **CSS3** para apresentação e regras de layout responsivo.
+- **JavaScript** sem framework para busca, filtros, modais, tabelas e cálculos demonstrativos.
+- **MySQL** como banco planejado no esquema SQL, ainda sem conexão com a aplicação.
+- **Python** usado acima apenas para servir os arquivos localmente. O backend Python ainda não está implementado; Flask não está instalado nem declarado como dependência.
+
+## Estrutura do projeto
 
 ```text
 .
 ├── backend/
-│   ├── app.py                 # Arquivo vazio; backend ainda não implementado
-│   ├── requirements.txt       # Arquivo vazio; dependências ainda não definidas
-│   ├── calculations/          # Pasta reservada para cálculos
-│   ├── routes/                # Pasta reservada para rotas
-│   └── services/              # Pasta reservada para serviços e regras de negócio
-├── comentarios/               # Notas e versões de trabalho
+│   ├── app.py                     # Arquivo vazio; API ainda não implementada
+│   ├── requirements.txt           # Arquivo vazio; dependências não definidas
+│   ├── calculations/              # Pasta reservada para cálculos do backend
+│   ├── routes/                    # Pasta reservada para rotas
+│   └── services/                  # Pasta reservada para serviços
+├── comentarios/
+│   ├── comentarios.md             # Notas sobre o processo de desenvolvimento
+│   └── minhaVersao.html           # Versão de trabalho/experimento
 ├── data/
-│   └── alimentos.csv          # Arquivo vazio, reservado para dados
+│   └── alimentos.csv              # Arquivo vazio, reservado para dados
 ├── database/
-│   ├── schema.sql             # Estrutura inicial do banco relacional
-│   └── seed.sql               # Arquivo vazio, reservado para dados iniciais
+│   ├── schema.sql                 # Estrutura inicial do banco MySQL
+│   └── seed.sql                   # Arquivo vazio, reservado para dados iniciais
 ├── frontend/
-│   ├── index.html             # Página inicial
-│   ├── alimentos.html         # Busca, categorias e detalhes
-│   ├── cardapio.html          # Visualizações de cardápio
-│   ├── substituicao.html      # Arquivo vazio; página ainda não implementada
-│   ├── css/style.css          # Estilos e responsividade
+│   ├── index.html                 # Página inicial e busca
+│   ├── alimentos.html             # Lista, filtros e detalhes de alimentos
+│   ├── cardapio.html              # Montador de cardápios
+│   ├── estudos.html               # Arquivo vazio; página não implementada
+│   ├── substituicao.html           # Arquivo vazio; página não implementada
+│   ├── assets/                    # Pasta de recursos estáticos
+│   ├── css/
+│   │   └── style.css              # Estilos das páginas
 │   └── js/
-│       ├── dados.js           # Dados de demonstração da consulta de alimentos
-│       ├── alimentos.js       # Filtros da página de alimentos
-│       ├── modal.js           # Detalhes dos alimentos
-│       ├── modalIndex.js      # Busca e modal da página inicial
-│       ├── cardapio.js        # Tabelas e seleção demonstrativa de alimentos
-│       └── teste.js           # Código experimental; não usado pelas páginas atuais
+│       ├── dados.js               # Três alimentos da consulta nutricional
+│       ├── alimentos.js           # Filtro de nome e categoria
+│       ├── modal.js               # Modal de detalhes da lista de alimentos
+│       ├── modalIndex.js          # Busca e modal da página inicial
+│       ├── cardapio.js            # Tabelas, seleção e inclusão de alimentos
+│       ├── contascardapio.js      # Soma de nutrientes por célula e semana
+│       └── teste.js               # Código experimental, não carregado pelas páginas
 └── README.md
 ```
 
-## Modelo de dados planejado
+## Banco de dados planejado
 
-`database/schema.sql` cria o banco MySQL `voce_esta_comendo_bem` e define cinco tabelas:
+`database/schema.sql` cria o banco `voce_esta_comendo_bem` e define cinco tabelas:
 
-- `categorias`: nomes e descrições das categorias.
-- `alimentos`: identificação, categoria e informações descritivas do alimento.
-- `nutrientes`: nomes e unidades dos nutrientes.
-- `composicao_nutricional`: associação entre alimento e nutriente, com valor por 100 g e restrição para impedir duplicatas da mesma associação.
-- `medidas`: medidas caseiras e seu peso em gramas para cada alimento.
+- `categorias`: nome e descrição das categorias.
+- `alimentos`: nome, categoria, tipo, descrição e código de fonte.
+- `nutrientes`: nome e unidade do nutriente.
+- `composicao_nutricional`: relação entre alimento e nutriente, com valor por 100 g e restrição contra associações duplicadas.
+- `medidas`: medidas caseiras e seus pesos em gramas por alimento.
 
-O esquema é apenas uma estrutura inicial: não há dados carregados pelo `seed.sql`, conexão configurada nem integração com as páginas.
+O esquema ainda é inicial. `database/seed.sql` está vazio; não há conexão configurada, serviço de backend ou integração com as páginas. O arquivo `data/alimentos.csv` também está vazio.
 
-## Tecnologias
+## Pendências conhecidas
 
-- **HTML5** para a estrutura das páginas.
-- **CSS3** para apresentação visual e adaptação a telas menores.
-- **JavaScript** sem framework para busca, filtros, janelas modais e geração das tabelas demonstrativas.
-- **MySQL** previsto no esquema SQL, ainda sem conexão configurada.
-- **Python/Flask** planejado para o backend, mas ainda sem implementação ou dependências definidas.
+- Implementar a API e conectar interface, backend e banco de dados.
+- Definir uma fonte confiável para os dados nutricionais, registrar sua origem e carregar dados reais.
+- Unificar os conjuntos de alimentos usados na consulta e no montador de cardápios.
+- Corrigir e completar a inclusão de alimentos nas visualizações diária e mensal.
+- Implementar os cálculos e atualizações de totais diário e mensal, veredito, dados corporais e gráficos.
+- Implementar as páginas de estudos e substituições. Os arquivos existentes estão vazios; alguns links do menu apontam para `substituicoes.html`, que não existe, ou para `#`.
+- Adicionar persistência de cardápios, validações, tratamento de erros e testes automatizados.
 
-## O que ainda falta
+## Aviso sobre informações nutricionais
 
-- Implementar e documentar a API e conectá-la ao front-end e ao banco.
-- Popular o banco com dados nutricionais de origem identificada e validada.
-- Permitir adicionar alimentos a dias e refeições, calcular quantidades e totais nutricionais e persistir os cardápios.
-- Implementar as páginas de substituições e eventuais telas de comparação ou estudos. Atualmente, `frontend/substituicao.html` está vazio e alguns links de navegação apontam para páginas inexistentes ou para `#`.
-- Adicionar validações de interface, tratamento de erros e testes automatizados.
-
-## Observação sobre os dados
-
-Os valores nutricionais exibidos são demonstrativos e o projeto não informa uma fonte de referência para eles. Não devem ser usados para diagnóstico, prescrição ou orientação nutricional. Antes de qualquer uso real, é necessário substituir os exemplos por dados confiáveis, indicar a fonte e revisar o conteúdo com profissionais qualificados.
+Os valores do protótipo são demonstrativos e não têm fonte de referência documentada. Não devem ser usados para diagnóstico, prescrição ou orientação nutricional. Para qualquer uso real, substitua-os por dados confiáveis com fonte identificada e valide as informações com profissionais qualificados.

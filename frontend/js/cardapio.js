@@ -1,3 +1,9 @@
+// import <-- vai trazer a função de contasCardapio.js e dentro de {} falar qual função queremos o from fala qual arquivo que está tudo.
+
+import {calcularNutrientesDia, calcularNutrientesSemana
+} from "./contascardapio.js";
+
+
 const botaoDiario = document.getElementById("botaoDiario");
 const botaoSemanal = document.getElementById("botaoSemanal");
 const botaoMensal = document.getElementById("botaoMensal");
@@ -311,6 +317,9 @@ botaoAdicionarAlimento.addEventListener("click", function () {
 
     alimentoSelecionado = alimentoEncontrado;
 
+    // apos você selecionar o alimento, o campo fica vazio, pronto para procurar outro alimento.
+    campoBusca.value = "";
+
 
     // ======================================================
     // PREENCHER O MODAL
@@ -420,6 +429,10 @@ botaoConfirmarAlimento.addEventListener("click", function () {
             `[data-dia="${diaSelecionado}"][data-refeicao="${refeicaoSelecionada}"]`
         );
 
+        console.log("Tabela da célula:", celula.closest("table")?.id);
+console.log("Dia selecionado:", diaSelecionado);
+console.log("Refeição selecionada:", refeicaoSelecionada);
+
     // Verifica se a célula foi encontrada.
     if (!celula) {
         alert("Não foi possível encontrar a refeição escolhida.");
@@ -476,14 +489,28 @@ botaoConfirmarAlimento.addEventListener("click", function () {
         // aqui ele só remove o ultimo alimento adicionado
     alimentoCard.addEventListener("click", function() {
         alimentoCard.remove();
+
+        // a partir daqui, caso um alimento seja retirado da tabela o calculo será recalculado automaticamente.
+        const tabela = document.getElementById("tabelaSemanal");
+        const totais = calcularNutrientesSemana(tabela);
+
+        resultadoKcal.textContent = totais.energia.toFixed(2);
+        resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
+        resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
+        resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
     })
 
     // add o novo alimento sem apagar os anteriores
     celula.appendChild(alimentoCard);
 
-    const totalKcal = calcularkcalDia(celula);
+    const tabela = document.getElementById("tabelaSemanal");
+    const totais = calcularNutrientesSemana(tabela);
+    console.log("Total semanal calculado:", totais);
 
-    resultadoKcal.textContent = totalKcal.toFixed(2);
+    resultadoKcal.textContent = totais.energia.toFixed(2);
+    resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
+    resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
+    resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
     
 
     // Fecha o modal.
@@ -516,47 +543,6 @@ botaoSemanal.addEventListener("click", function () {
     criarTabelaSemanal();
 
 });
-
-// função de canculo
-
-function calcularKcalRefeicao(celula) {
-
-    // aqui tudo começa em 0, até encontra os alimentos na celula
-    let totalKcal = 0;
-
-    // aqui ele encontrou os alimentos
-    const alimentos = celula.querySelectorAll(".alimento-cardapio");
-
-    alimentos.forEach(function (alimento) {
-
-        // alimento.dataset.energia pega o valor que guardamos, number transformar em numero dããã e o totalKcal += somar tudo
-        totalKcal += Number(alimento.dataset.energia);
-    });
-
-    // a função não funcionar sem o return, ela que devolve o resultado da funçaõ
-    return totalKcal;
-}
-
-    // função para calcular o dia
-
-function calcularkcalDia(celula) {
-
-    let totalKcal = 0;
-
-    // closest ele vai procurar o elemento pai mais próximo, nesse caso ele vai pegar o elemento "tr", e ali ele vai pega a linha inteira
-    const linha = celula.closest("tr");
-
-    // aqui vai pegar todos esses alimentos, do dia especifico, independente de café, almoço, janta ou ceia 
-    const alimentos = linha.querySelectorAll(".alimento-cardapio");
-
-    alimentos.forEach(function(alimento) {
-
-        totalKcal += Number(alimento.dataset.energia);
-    })
-
-    return totalKcal;
-}
-
 
 // Função para criar a tabela semanal.
 
