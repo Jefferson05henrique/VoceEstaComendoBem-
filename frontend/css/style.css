@@ -544,6 +544,91 @@ footer {
     margin-bottom: 20px;
 }
 
+/* ==========================================================
+   SELEÇÃO DE DIAS E REFEIÇÕES NO MODAL
+   ========================================================== */
+
+.selecao-cardapio {
+    margin-bottom: 20px;
+}
+
+.selecao-cardapio > p {
+    color: var(--vinho);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Organização dos botões */
+
+.botoes-dias,
+.botoes-refeicoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Estilo base dos botões */
+
+.botoes-dias button,
+.botoes-refeicoes button {
+    padding: 10px 12px;
+
+    border: 2px solid var(--azul);
+    border-radius: 8px;
+
+    background-color: var(--branco);
+    color: var(--vinho);
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* Efeito ao passar o mouse */
+
+.botoes-dias button:hover,
+.botoes-refeicoes button:hover {
+    background-color: var(--roxo);
+    border-color: var(--roxo);
+    color: var(--branco);
+}
+
+/* Adaptação dos botões das refeições */
+
+.botoes-refeicoes button {
+    flex: 1 1 145px;
+}
+
+/* Espaçamento para telas pequenas */
+
+@media (max-width: 480px) {
+
+    .conteudo-modal-alimento {
+        padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .botoes-dias button {
+        flex: 1 1 55px;
+    }
+
+    .botoes-refeicoes button {
+        flex: 1 1 100%;
+    }
+
+}
+
+/* Mantém a opção escolhida destacada. */
+
+.botoes-dias button.selecionado,
+.botoes-refeicoes button.selecionado {
+    background-color: var(--vinho);
+    border-color: var(--vinho);
+    color: var(--branco);
+}
+
 
 /* Área da quantidade */
 

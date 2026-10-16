@@ -112,13 +112,11 @@ const quantidadeAlimento =
 const botaoConfirmarAlimento =
     document.getElementById("botaoConfirmarAlimento");
 
-const diaAlimento =
-    document.getElementById("diaAlimento");
+let diaSelecionado = null;
+let refeicaoSelecionada = null;
 
-const refeicaoAlimento =
-    document.getElementById("refeicaoAlimento");
-
-
+const botoesDias = document.getElementById("botoesDias");
+const botoesRefeicoes = document.getElementById("botoesRefeicoes");
 // Elementos que receberão as informações
 // do alimento selecionado.
 
@@ -409,29 +407,30 @@ botaoConfirmarAlimento.addEventListener("click", function () {
     const quantidade =
         Number(quantidadeAlimento.value);
 
-    if (quantidade <= 0) {
+    // Number.isFinite(quantidade) verifica se o valor é um número válido e finito.
+    if (!Number.isFinite(quantidade) || quantidade <= 0) {
         alert("Digite uma quantidade válida.");
 
         return;
     }
 
-    // Pega o dia escolhido no modal.
-    const diaSelecionado =
-        diaAlimento.value;
+    if (!diaSelecionado || !refeicaoSelecionada) {
+        alert("escolha o dia e a refeição para continuar.")
+        return;
+    }
 
-    // Pega a refeição escolhida no modal.
-    const refeicaoSelecionada =
-        refeicaoAlimento.value;
+    // aqui localiza a tabela semanal
+    const tabelaSemanal = document.getElementById("tabelaSemanal");
 
+    if (!tabelaSemanal) {
+        alert("a tabela não foi encontrada");
+        return;
+    }
     // Procura na tabela a célula que corresponde
     // ao dia e à refeição escolhidos.
-    const celula = document.querySelector(
+    const celula = tabelaSemanal.querySelector(
             `[data-dia="${diaSelecionado}"][data-refeicao="${refeicaoSelecionada}"]`
         );
-
-        console.log("Tabela da célula:", celula.closest("table")?.id);
-console.log("Dia selecionado:", diaSelecionado);
-console.log("Refeição selecionada:", refeicaoSelecionada);
 
     // Verifica se a célula foi encontrada.
     if (!celula) {
@@ -525,6 +524,41 @@ console.log("Refeição selecionada:", refeicaoSelecionada);
 // CARDÁPIO SEMANAL
 // ==========================================================
 
+// selecionar o dia da semana
+botoesDias.addEventListener("click", function (evento) {
+   
+    // target identifica o elemento clicado
+    const botao = evento.target.closest("button[data-dia]");
+
+    if (!botao) return;
+
+    // dataset lê os valores
+    diaSelecionado = botao.dataset.dia;
+
+    botoesDias.querySelectorAll("button").forEach(function (item) {
+        // classlist destaca a opção
+        item.classList.remove("selecionado");
+    });
+
+    botao.classList.add("selecionado");
+});
+
+// seleciona a refeição
+botoesRefeicoes.addEventListener("click", function (evento) {
+
+    const botao = evento.target.closest("button[data-refeicao]");
+
+    if(!botao) return;
+
+    refeicaoSelecionada = botao.dataset.refeicao;
+
+    botoesRefeicoes.querySelectorAll("button").forEach(function (item) {
+        item.classList.remove("selecionado");
+    });
+
+    botao.classList.add("selecionado");
+});
+
 // Ao clicar no botão "Cardápio Semanal",
 // exibe o cardápio semanal.
 
@@ -550,6 +584,11 @@ function criarTabelaSemanal() {
 
     const tabela =
         document.getElementById("tabelaSemanal");
+
+    // tabela.queryselector("tbody") <-- procura o corpo da tabela e se ela existir então ela encerra essa função antes de recriala.
+    if (tabela.querySelector("tbody")) {
+        return;
+    }
 
 
     const dias = [
