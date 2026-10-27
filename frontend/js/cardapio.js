@@ -1,7 +1,9 @@
 // import <-- vai trazer a função de contasCardapio.js e dentro de {} falar qual função queremos o from fala qual arquivo que está tudo.
 
-import {calcularNutrientesDia, calcularNutrientesSemana
-} from "./contascardapio.js";
+import { calcularNutrientesSemana } from "./contascardapio.js";
+import { criarTabelaSemanal } from "./cardapioSemanal.js";
+import { configurarSelecaoCardapio } from "./cardapioSelecao.js";
+import { criarCartaoAlimento } from "./cardapioAlimento.js";
 
 
 const botaoDiario = document.getElementById("botaoDiario");
@@ -112,13 +114,15 @@ const quantidadeAlimento =
 const botaoConfirmarAlimento =
     document.getElementById("botaoConfirmarAlimento");
 
-let diaSelecionado = null;
-let refeicaoSelecionada = null;
-
 const botoesDias = document.getElementById("botoesDias");
 const botoesRefeicoes = document.getElementById("botoesRefeicoes");
 // Elementos que receberão as informações
 // do alimento selecionado.
+
+const selecaoCardapio = configurarSelecaoCardapio(
+    botoesDias,
+    botoesRefeicoes
+);
 
 const nomeAlimentoModal =
     document.getElementById("nomeAlimentoModal");
@@ -407,14 +411,17 @@ botaoConfirmarAlimento.addEventListener("click", function () {
     const quantidade =
         Number(quantidadeAlimento.value);
 
-    // Number.isFinite(quantidade) verifica se o valor é um número válido e finito.
-    if (!Number.isFinite(quantidade) || quantidade <= 0) {
-        alert("Digite uma quantidade válida.");
-
-        return;
-    }
-
-    if (!diaSelecionado || !refeicaoSelecionada) {
+        
+        // Number.isFinite(quantidade) verifica se o valor é um número válido e finito.
+        if (!Number.isFinite(quantidade) || quantidade <= 0) {
+            alert("Digite uma quantidade válida.");
+            
+            return;
+        }
+    
+    const selecao = selecaoCardapio.obterSelecao();
+        
+    if (!selecao.dia || !selecao.refeicao) {
         alert("escolha o dia e a refeição para continuar.")
         return;
     }
@@ -429,7 +436,7 @@ botaoConfirmarAlimento.addEventListener("click", function () {
     // Procura na tabela a célula que corresponde
     // ao dia e à refeição escolhidos.
     const celula = tabelaSemanal.querySelector(
-            `[data-dia="${diaSelecionado}"][data-refeicao="${refeicaoSelecionada}"]`
+            `[data-dia="${selecao.dia}"][data-refeicao="${selecao.refeicao}"]`
         );
 
     // Verifica se a célula foi encontrada.
@@ -440,7 +447,9 @@ botaoConfirmarAlimento.addEventListener("click", function () {
     }
 
     // ao adicionar mais de um alimento ele acrescenta na celular, sem apagar a outra.
-    const alimentoCard = document.createElement("div");
+    const alimentoCard = criarCartaoAlimento (
+        alimentoSelecionado, quantidade
+    );
 
     alimentoCard.classList.add("alimento-cardapio");
 
@@ -504,7 +513,6 @@ botaoConfirmarAlimento.addEventListener("click", function () {
 
     const tabela = document.getElementById("tabelaSemanal");
     const totais = calcularNutrientesSemana(tabela);
-    console.log("Total semanal calculado:", totais);
 
     resultadoKcal.textContent = totais.energia.toFixed(2);
     resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
@@ -524,41 +532,6 @@ botaoConfirmarAlimento.addEventListener("click", function () {
 // CARDÁPIO SEMANAL
 // ==========================================================
 
-// selecionar o dia da semana
-botoesDias.addEventListener("click", function (evento) {
-   
-    // target identifica o elemento clicado
-    const botao = evento.target.closest("button[data-dia]");
-
-    if (!botao) return;
-
-    // dataset lê os valores
-    diaSelecionado = botao.dataset.dia;
-
-    botoesDias.querySelectorAll("button").forEach(function (item) {
-        // classlist destaca a opção
-        item.classList.remove("selecionado");
-    });
-
-    botao.classList.add("selecionado");
-});
-
-// seleciona a refeição
-botoesRefeicoes.addEventListener("click", function (evento) {
-
-    const botao = evento.target.closest("button[data-refeicao]");
-
-    if(!botao) return;
-
-    refeicaoSelecionada = botao.dataset.refeicao;
-
-    botoesRefeicoes.querySelectorAll("button").forEach(function (item) {
-        item.classList.remove("selecionado");
-    });
-
-    botao.classList.add("selecionado");
-});
-
 // Ao clicar no botão "Cardápio Semanal",
 // exibe o cardápio semanal.
 
@@ -577,108 +550,6 @@ botaoSemanal.addEventListener("click", function () {
     criarTabelaSemanal();
 
 });
-
-// Função para criar a tabela semanal.
-
-function criarTabelaSemanal() {
-
-    const tabela =
-        document.getElementById("tabelaSemanal");
-
-    // tabela.queryselector("tbody") <-- procura o corpo da tabela e se ela existir então ela encerra essa função antes de recriala.
-    if (tabela.querySelector("tbody")) {
-        return;
-    }
-
-
-    const dias = [
-
-        "Segunda-feira",
-        "Terça-feira",
-        "Quarta-feira",
-        "Quinta-feira",
-        "Sexta-feira",
-        "Sábado",
-        "Domingo"
-
-    ];
-
-
-    // Cria o conteúdo HTML da tabela semanal.
-    //
-    // A função map() percorre o array dias
-    // e cria uma linha (<tr>) para cada dia.
-
-    tabela.innerHTML = `
-
-        <thead>
-
-            <tr>
-
-                <th>Dia da Semana</th>
-
-                <th>Café da Manhã</th>
-
-                <th>Almoço</th>
-
-                <th>Lanche da Tarde</th>
-
-                <th>Jantar</th>
-
-                <th>Ceia</th>
-
-            </tr>
-
-        </thead>
-
-
-        <tbody>
-
-            ${dias.map(function (dia) {
-
-                return `
-
-                    <tr>
-
-                        <th>${dia}</th>
-
-                        <td
-                            data-dia="${dia}"
-                            data-refeicao="cafe">
-                        </td>
-
-                        <td
-                            data-dia="${dia}"
-                            data-refeicao="almoco">
-                        </td>
-
-                        <td
-                            data-dia="${dia}"
-                            data-refeicao="lanche">
-                        </td>
-
-                        <td
-                            data-dia="${dia}"
-                            data-refeicao="jantar">
-                        </td>
-
-                        <td
-                            data-dia="${dia}"
-                            data-refeicao="ceia">
-                        </td>
-
-                    </tr>
-
-                `;
-
-            }).join("")}
-
-        </tbody>
-
-    `;
-
-}
-
 
 // ==========================================================
 // CARDÁPIO MENSAL

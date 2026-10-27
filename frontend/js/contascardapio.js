@@ -37,9 +37,6 @@ export function calcularNutrientesSemana(tabela) {
     // tabela.querySelectorAll(...) encontra todas as células de refeições dentro da tabela recebida.
     const celulas = tabela.querySelectorAll("td[data-dia][data-refeicao]");
 
-    console.log("celulas encontradas: ", celulas.length);
-    
-
     const totais = {
         energia: 0,
         proteina: 0,
@@ -53,12 +50,6 @@ export function calcularNutrientesSemana(tabela) {
 
     celulas.forEach(function (celula) {
         const nutrientes = calcularNutrientesDia(celula);
-
-        console.log(
-    celula.dataset.dia,
-    celula.dataset.refeicao,
-    nutrientes.energia
-);
 
         totais.calcio += nutrientes.calcio;
         totais.carboidrato += nutrientes.carboidrato;
