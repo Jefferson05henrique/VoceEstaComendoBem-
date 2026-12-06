@@ -64,3 +64,33 @@ export function calcularNutrientesSemana(tabela) {
     return totais;
 
 }
+
+export function calcularNutrientesDiario(tabela) {
+    const celulas = tabela.querySelectorAll("td[data-refeicao]");
+
+    const totais = {
+        energia: 0,
+        proteina: 0,
+        carboidrato: 0,
+        lipidios: 0,
+        fibras: 0,
+        calcio: 0,
+        ferro: 0,
+        sodio: 0
+    };
+
+    celulas.forEach(function (celula) {
+        const nutrientes = calcularNutrientesDia(celula);
+
+        totais.energia += nutrientes.energia;
+        totais.proteina += nutrientes.proteina;
+        totais.carboidrato += nutrientes.carboidrato;
+        totais.lipidios += nutrientes.lipidios;
+        totais.fibras += nutrientes.fibras;
+        totais.calcio += nutrientes.calcio;
+        totais.ferro += nutrientes.ferro;
+        totais.sodio += nutrientes.sodio;
+    });
+
+    return totais;
+}

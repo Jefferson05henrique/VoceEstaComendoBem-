@@ -89,9 +89,6 @@
 
         </section>
 
-
-        <div id="areaCardapio">
-
             <!-- SEÇÃO: CARDÁPIO DIÁRIO -->
             <section class="montagemCardapio">
 
@@ -100,6 +97,8 @@
                     <header class="cabecalho-opcao">
 
                         <h2>Cardápio Diário</h2>
+
+                        <div id="localBuscaDiario"></div>
 
                     </header>
 
@@ -246,7 +245,9 @@
 
                         <h2 id="tituloPeriodo">Semanalmente</h2>
 
-                        <div class="busca-alimento">
+                        <div id="localBuscaSemanal"></div>
+
+                        <div class="busca-alimento" id="buscaAlimento">
 
                             <label for="campoBusca">
                                 Escreva o alimento aqui:
@@ -423,6 +424,8 @@
                 <div class="cabecalho-opcao">
 
                     <h2>Cardápio Mensal</h2>
+
+                    <div id="localBuscaMensal"></div>
 
                     <p>
                         Monte seu cardápio ao longo de quatro semanas.
@@ -615,7 +618,7 @@
                 
                     <!-- ESCOLHA DO DIA -->
 
-                    <div class="selecao-cardapio">
+                    <div class="selecao-cardapio" id="selecaoDias">
 
                         <p>1. Escolha o dia:</p>
 

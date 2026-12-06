@@ -994,3 +994,11 @@ footer {
     }
     
 }
+
+/* Texto do cabeçalho do cardápio semanal */
+.cardapio-semanal .cabecalho-opcao h2,
+.cardapio-semanal .busca-alimento label,
+.cardapio-diario .cabecalho-opcao h2,
+.cardapio-diario .busca-alimento label {
+    color: var(--cinza);
+}

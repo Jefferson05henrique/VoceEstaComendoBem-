@@ -19,7 +19,7 @@ export function configurarSelecaoCardapio(botoesDias, botoesRefeicoes) {
             return;
         }
         // ALTERNA A SELEÇÃO DA REFEIÇÃO CLICADA
-        botao.classList.add("selecionado");
+        botao.classList.toggle("selecionado");
     });
 
     // return devolve um valor quando a função é chamada
@@ -28,12 +28,12 @@ export function configurarSelecaoCardapio(botoesDias, botoesRefeicoes) {
         obterSelecao: function() {
 
             const dias = Array.from(
-                botoesDias.querySelectorAll("button.selecionado[data-dia")).map(function (botao) {
+                botoesDias.querySelectorAll("button.selecionado[data-dia]")).map(function (botao) {
                     return botao.dataset.dia;
                 });
 
             const refeicoes = Array.from(
-                botoesRefeicoes.querySelectorAll("button.selecionado[data-refeicao")).map(function (botao) {
+                botoesRefeicoes.querySelectorAll("button.selecionado[data-refeicao]")).map(function (botao) {
                     return botao.dataset.refeicao;
                 });
             

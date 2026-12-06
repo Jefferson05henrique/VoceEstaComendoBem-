@@ -14,6 +14,12 @@ const cardapioDiario = document.getElementById("cardapioDiario");
 const cardapioSemanal = document.getElementById("cardapioSemanal");
 const cardapioMensal = document.getElementById("cardapioMensal");
 
+const buscaAlimento = document.getElementById("buscaAlimento");
+
+const localBuscaDiario = document.getElementById("localBuscaDiario");
+const localBuscaSemanal = document.getElementById("localBuscaSemanal");
+const localBuscaMensal = document.getElementById("localBuscaMensal");
+
 const botaoAdicionarAlimento =
     document.getElementById("botaoAdicionarAlimento");
 
@@ -29,6 +35,7 @@ const campoBusca =
 // Ele será usado quando o usuário clicar em
 // "Adicionar ao cardápio".
 let alimentoSelecionado = null;
+let periodoCardapio = "semanal";
 
 // Array temporário com os alimentos.
 //
@@ -124,6 +131,8 @@ const selecaoCardapio = configurarSelecaoCardapio(
     botoesRefeicoes
 );
 
+const selecaoDias = document.getElementById("selecaoDias");
+
 const nomeAlimentoModal =
     document.getElementById("nomeAlimentoModal");
 
@@ -207,8 +216,14 @@ botaoDiario.addEventListener("click", function () {
     // Oculta o cardápio mensal.
     cardapioMensal.style.display = "none";
 
+    selecaoDias.style.display = "none";
+
+    periodoCardapio = "diario";
+
     // Chama a função para criar a tabela diária.
     criarTabelaDiaria();
+
+    localBuscaDiario.appendChild(buscaAlimento);
 
 });
 
@@ -421,71 +436,117 @@ botaoConfirmarAlimento.addEventListener("click", function () {
     
     const selecao = selecaoCardapio.obterSelecao();
         
-    if (selecao.dias.length === 0 || selecao.refeicoes.lenght === 0) {
-        alert("escolha pelo menos um dia e uma refeição mano.");
-        return;
-    }
-
-    // aqui localiza a tabela semanal
-    const tabelaSemanal = document.getElementById("tabelaSemanal");
-
-    if (!tabelaSemanal) {
-        alert("a tabela não foi encontrada");
-        return;
+    if (periodoCardapio === "diario") {
+        if (selecao.refeicoes.length === 0) {
+            alert("escolha pelo menos uma refeição.");
+            return;
+        }
+    } else {
+        if (selecao.dias.length === 0 || selecao.refeicoes.length === 0) {
+            alert("Escolha pelo menos um dia e uma refeição.");
+            return;
+        }
     }
 
     const celulaDestino = [];
 
-    selecao.dias.forEach(function (dia) {
+    if (periodoCardapio === "diario") {
+        //no diario procuramos só refeição
+        const tabelaDiaria = document.getElementById("tabelaDiaria");
+
+        if (!tabelaDiaria) {
+            alert("A tabela diaria não foi encontrada.");
+            return;
+        }
+
         selecao.refeicoes.forEach(function (refeicao) {
-            const celula = tabelaSemanal.querySelector(
-                `[data-dia="${dia}"][data-refeicao="${refeicao}"]`
+            const celula = tabelaDiaria.querySelector(
+                `[data-refeicao="${refeicao}"]`
             );
 
             if (celula) {
                 celulaDestino.push(celula);
             }
         });
-    });
+    } else if (periodoCardapio === "semanal") {
+        // agora a parte que funciona no semanal e mensal
+        const tabelaSemanal = document.getElementById("tabelaSemanal");
 
-    if (celulaDestino.length !== selecao.dias.length * selecao.refeicoes.length) {
-        alert("Não foi possível localizar todas as refeições selecionadas.");
+        if (!tabelaSemanal) {
+            alert("A tabela semanal não foi encontrada.");
+            return;
+        }
+
+        selecao.dias.forEach(function (dia) {
+            selecao.refeicoes.forEach(function (refeicao) {
+                const celula = tabelaSemanal.querySelector(`[data-dia="${dia}"][data-refeicao="${refeicao}"]`);
+
+                if (celula) {
+                    celulaDestino.push(celula);
+                }
+            });
+        });
+    } else if (periodoCardapio === "mensal") {
+        const cardapioMensal = document.getElementById("cardapioMensal");
+
+        if (!cardapioMensal) {
+            alert("O cardapio mensal não foi encontrado.");
+            return;
+        }
+
+        selecao.dias.forEach(function (dia) {
+            selecao.refeicoes.forEach(function (refeicao) {
+                const celulas = cardapioMensal.querySelectorAll(
+                    `[data-dia="${dia}"][data-refeicao="${refeicao}"]`
+                );
+
+                celulas.forEach(function (celula) {
+                    celulaDestino.push(celula);
+                });
+            });
+        });
+    }
+
+    if (celulaDestino.length === 0) {
+        alert("Não foi possível encontrar a refeição selecionada.");
         return;
     }
 
     celulaDestino.forEach(function (celula) {
-        const alimentoCard = criarCartaoAlimento (
+        const alimentoCard = criarCartaoAlimento(
             alimentoSelecionado,
             quantidade
         );
 
-        //ao clicar no card, remove somente aquele card.
         alimentoCard.addEventListener("click", function () {
             alimentoCard.remove();
 
-            const tabela = document.getElementById("tabelaSemanal");
-            const totais = calcularNutrientesSemana(tabela);
+            if (periodoCardapio === "semanal") {
+                const tabelaSemanal = document.getElementById("tabelaSemanal");
+                const totais = calcularNutrientesSemana(tabelaSemanal);
 
-            resultadoKcal.textContent = totais.energia.toFixed(2);
-            resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
-            resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
-            resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
+                resultadoKcal.textContent = totais.energia.toFixed(2);
+                resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
+                resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
+                resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
+            }
         });
+
         celula.appendChild(alimentoCard);
     });
 
-    // atualiza os totais depois de adicionar todos os cards
-    const totais = calcularNutrientesSemana(tabelaSemanal);
+    if (periodoCardapio === "semanal") {
+        const tabelaSemanal = document.getElementById("tabelaSemanal");
+        const totais = calcularNutrientesSemana(tabelaSemanal);
 
-    resultadoKcal.textContent = totais.energia.toFixed(2);
-    resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
-    resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
-    resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
+        resultadoKcal.textContent = totais.energia.toFixed(2);
+        resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
+        resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
+        resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
+    }
 
-    //fecha o modal
     modalAlimento.style.display = "none";
 
-    //limpa o alimento selecionado.
     alimentoSelecionado = null;
 
 });
@@ -508,8 +569,14 @@ botaoSemanal.addEventListener("click", function () {
     // Oculta o cardápio mensal.
     cardapioMensal.style.display = "none";
 
+    selecaoDias.style.display = "block";
+
+    periodoCardapio = "semanal";
+
     // Chama a função para criar a tabela semanal.
     criarTabelaSemanal();
+
+    localBuscaSemanal.appendChild(buscaAlimento);
 
 });
 
@@ -531,8 +598,14 @@ botaoMensal.addEventListener("click", function () {
     // Exibe o cardápio mensal.
     cardapioMensal.style.display = "block";
 
+    selecaoDias.style.display = "block";
+
+    periodoCardapio = "mensal";
+
     // Chama a função para criar o cardápio mensal.
     criarCardapioMensal();
+
+    localBuscaMensal.appendChild(buscaAlimento);
 
 });
 
