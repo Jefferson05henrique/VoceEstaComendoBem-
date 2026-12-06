@@ -421,8 +421,8 @@ botaoConfirmarAlimento.addEventListener("click", function () {
     
     const selecao = selecaoCardapio.obterSelecao();
         
-    if (!selecao.dia || !selecao.refeicao) {
-        alert("escolha o dia e a refeição para continuar.")
+    if (selecao.dias.length === 0 || selecao.refeicoes.lenght === 0) {
+        alert("escolha pelo menos um dia e uma refeição mano.");
         return;
     }
 
@@ -433,97 +433,59 @@ botaoConfirmarAlimento.addEventListener("click", function () {
         alert("a tabela não foi encontrada");
         return;
     }
-    // Procura na tabela a célula que corresponde
-    // ao dia e à refeição escolhidos.
-    const celula = tabelaSemanal.querySelector(
-            `[data-dia="${selecao.dia}"][data-refeicao="${selecao.refeicao}"]`
-        );
 
-    // Verifica se a célula foi encontrada.
-    if (!celula) {
-        alert("Não foi possível encontrar a refeição escolhida.");
+    const celulaDestino = [];
 
+    selecao.dias.forEach(function (dia) {
+        selecao.refeicoes.forEach(function (refeicao) {
+            const celula = tabelaSemanal.querySelector(
+                `[data-dia="${dia}"][data-refeicao="${refeicao}"]`
+            );
+
+            if (celula) {
+                celulaDestino.push(celula);
+            }
+        });
+    });
+
+    if (celulaDestino.length !== selecao.dias.length * selecao.refeicoes.length) {
+        alert("Não foi possível localizar todas as refeições selecionadas.");
         return;
     }
 
-    // ao adicionar mais de um alimento ele acrescenta na celular, sem apagar a outra.
-    const alimentoCard = criarCartaoAlimento (
-        alimentoSelecionado, quantidade
-    );
+    celulaDestino.forEach(function (celula) {
+        const alimentoCard = criarCartaoAlimento (
+            alimentoSelecionado,
+            quantidade
+        );
 
-    alimentoCard.classList.add("alimento-cardapio");
+        //ao clicar no card, remove somente aquele card.
+        alimentoCard.addEventListener("click", function () {
+            alimentoCard.remove();
 
-    
-    // aqui estamos caluculando cada atributo do alimento
-    const fatorQuantidade = quantidade / 100;
-    
-    const energiaCalculada =
-        alimentoSelecionado.energia * fatorQuantidade;
+            const tabela = document.getElementById("tabelaSemanal");
+            const totais = calcularNutrientesSemana(tabela);
 
-        const proteinaCalculada =
-        alimentoSelecionado.proteina * fatorQuantidade;
+            resultadoKcal.textContent = totais.energia.toFixed(2);
+            resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
+            resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
+            resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
+        });
+        celula.appendChild(alimentoCard);
+    });
 
-    const carboidratoCalculado =
-        alimentoSelecionado.carboidrato * fatorQuantidade;
-
-    const lipidiosCalculados =
-        alimentoSelecionado.lipidios * fatorQuantidade;
-
-    const fibrasCalculadas =
-        alimentoSelecionado.fibras * fatorQuantidade;
-
-    const calcioCalculado =
-        alimentoSelecionado.calcio * fatorQuantidade;
-
-    const ferroCalculado =
-        alimentoSelecionado.ferro * fatorQuantidade;
-
-    const sodioCalculado =
-        alimentoSelecionado.sodio * fatorQuantidade;
-
-        // aqui ele guardar os resultados de cada atributo, como se fosse o scanf de C, porém, po usuário não ver isso, como no scanf.
-        alimentoCard.dataset.energia = energiaCalculada;
-        alimentoCard.dataset.proteina = proteinaCalculada;
-        alimentoCard.dataset.carboidrato = carboidratoCalculado;
-        alimentoCard.dataset.lipidios = lipidiosCalculados;
-        alimentoCard.dataset.fibras = fibrasCalculadas;
-        alimentoCard.dataset.calcio = calcioCalculado;
-        alimentoCard.dataset.ferro = ferroCalculado;
-        alimentoCard.dataset.sodio = sodioCalculado;
-        
-    // antes ele tava lá em cima, mas agora para funcionar tem que ficar aqui, assim ele pegar todo contexto do calculo e conseguir add o produto na tabela.
-    alimentoCard.textContent = `${alimentoSelecionado.nome} (${quantidade}g) - ${energiaCalculada.toFixed(2)} kcal`;
-
-        // aqui ele só remove o ultimo alimento adicionado
-    alimentoCard.addEventListener("click", function() {
-        alimentoCard.remove();
-
-        // a partir daqui, caso um alimento seja retirado da tabela o calculo será recalculado automaticamente.
-        const tabela = document.getElementById("tabelaSemanal");
-        const totais = calcularNutrientesSemana(tabela);
-
-        resultadoKcal.textContent = totais.energia.toFixed(2);
-        resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
-        resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
-        resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
-    })
-
-    // add o novo alimento sem apagar os anteriores
-    celula.appendChild(alimentoCard);
-
-    const tabela = document.getElementById("tabelaSemanal");
-    const totais = calcularNutrientesSemana(tabela);
+    // atualiza os totais depois de adicionar todos os cards
+    const totais = calcularNutrientesSemana(tabelaSemanal);
 
     resultadoKcal.textContent = totais.energia.toFixed(2);
     resultadoProteina.textContent = totais.proteina.toFixed(2) + "g";
     resultadoCarboidratos.textContent = totais.carboidrato.toFixed(2) + "g";
     resultadoFibras.textContent = totais.fibras.toFixed(2) + "g";
-    
 
-    // Fecha o modal.
+    //fecha o modal
     modalAlimento.style.display = "none";
 
-    // Limpa o alimento selecionado para evitar reutilização acidental.
+    //limpa o alimento selecionado.
     alimentoSelecionado = null;
 
 });

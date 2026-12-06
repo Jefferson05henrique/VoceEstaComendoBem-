@@ -1,38 +1,24 @@
 export function configurarSelecaoCardapio(botoesDias, botoesRefeicoes) {
-    let diaSelecionado = null;
-    let refeicaoSelecionada = null;
 
     botoesDias.addEventListener("click", function (evento) {
         
         // target identifica o elemento clicado
         const botao = evento.target.closest("button[data-dia]");
 
-        if (!botao) 
+        if (!botao) { 
             return;
-
-        // dataset lê os valores
-        diaSelecionado = botao.dataset.dia;
-
-        botoesDias.querySelectorAll("button").forEach(function (item) {
-            // classlist destaca a opção
-            item.classList.remove("selecionado");
-        });
-
+        }
+        // ALTErna A SELEÇÃO DO DIA CLICADO
         botao.classList.add("selecionado");
     });
 
     botoesRefeicoes.addEventListener("click", function (evento) {
         const botao = evento.target.closest("button[data-refeicao]");
 
-        if (!botao)
+        if (!botao) {
             return;
-
-        refeicaoSelecionada = botao.dataset.refeicao;
-
-        botoesRefeicoes.querySelectorAll("button").forEach(function (item) {
-            item.classList.remove("selecionado");
-        });
-
+        }
+        // ALTERNA A SELEÇÃO DA REFEIÇÃO CLICADA
         botao.classList.add("selecionado");
     });
 
@@ -40,10 +26,21 @@ export function configurarSelecaoCardapio(botoesDias, botoesRefeicoes) {
     return {
         // propriedade: função {} <-corpo
         obterSelecao: function() {
+
+            const dias = Array.from(
+                botoesDias.querySelectorAll("button.selecionado[data-dia")).map(function (botao) {
+                    return botao.dataset.dia;
+                });
+
+            const refeicoes = Array.from(
+                botoesRefeicoes.querySelectorAll("button.selecionado[data-refeicao")).map(function (botao) {
+                    return botao.dataset.refeicao;
+                });
+            
             // este return devolve outro valor no caso dia e refeição
             return {
-                dia: diaSelecionado,
-                refeicao: refeicaoSelecionada
+                dias: dias,
+                refeicoes: refeicoes
             };
         }
     };
