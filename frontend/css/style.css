@@ -487,6 +487,8 @@ footer {
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 /* Cabeçalho do modal */
@@ -695,6 +697,11 @@ footer {
     background-color: #f4f4f4;
     cursor: pointer;
     transition: 0.2s;
+    display: block;
+    width: 100%;
+    border: 0;
+    text-align: left;
+    font: inherit;
 }
 
 .alimento-cardapio:hover {
