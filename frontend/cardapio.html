@@ -1,41 +1,131 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cardápio</title><link rel="stylesheet" href="css/style.css">
-<style>@media print{@page{size:A4 landscape}}</style></head>
+
+<head>
+
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>@media print{@page{size:A4 landscape}}</style>
+
+</head>
+
 <body>
-<header></header>
+
+  <header>
+
+  </header>
+
 <main class="pagina">
+
   <h2>Monte seu cardápio</h2>
+
   <p class="sub">Escolha o período, adicione os alimentos e salve.</p>
-  <div class="periodos"><button data-periodo="diario">Diário</button><button data-periodo="semanal">Semanal</button><button data-periodo="mensal">Mensal</button></div>
+
+  <div class="periodos">
+    
+    <button data-periodo="diario">Diário</button>
+    <button data-periodo="semanal">Semanal</button>
+    <button data-periodo="mensal">Mensal</button>
+  
+  </div>
+  
   <section class="painel">
+  
     <h3 id="tituloPeriodo"></h3>
+  
     <div class="ferramentas">
-      <div class="auto"><input id="campoBusca" placeholder="Digite o nome de um alimento..." autocomplete="off"><ul id="sug" hidden></ul></div>
+  
+      <div class="auto"><input id="campoBusca" placeholder="Digite o nome de um alimento..." autocomplete="off">
+        
+        <ul id="sug" hidden></ul>
+      
+      </div>
+    
     </div>
-    <div class="tabelacardapio"><table id="tabela"></table></div>
+    
+    <div class="tabelacardapio">
+      
+      <table id="tabela"></table>
+    
+    </div>
+    
     <div class="vereditoCardapio" id="totais" style="flex-wrap:wrap"></div>
+    
     <div class="ferramentas">
+    
       <input id="nomeCardapio" placeholder="Nome para salvar (opcional)">
       <button class="botao" id="guardar">Salvar</button>
       <button class="botao" id="pdf">Baixar PDF</button>
       <button class="botao" id="enviar">Compartilhar</button>
       <button class="botao" id="limpar">Limpar</button>
+    
     </div>
+    
     <p class="aviso">Clique em um alimento da tabela para removê-lo. Fonte: TACO; valores sem dado contam como zero. Não substitui um nutricionista.</p>
+  
   </section>
-  <section class="painel"><h3>Cardápios salvos</h3><ul id="salvos"></ul></section>
+  
+  <section class="painel">
+    
+    <h3>Cardápios salvos</h3>
+    <ul id="salvos"></ul>
+  
+  </section>
+
 </main>
-<div class="modal-alimento" id="modalAlimento"><div class="conteudo-modal-alimento">
-  <div class="cabecalho-modal-alimento"><h2 id="nomeAlimentoModal"></h2><button type="button" id="fecharModalAlimento">&times;</button></div>
-  <div class="quantidade-alimento"><label for="quantidadeAlimento">Quantidade:</label><input type="number" id="quantidadeAlimento" min="1"><span>g</span></div>
-  <div class="selecao-cardapio" id="selecaoDias"><p>Escolha o dia:</p><div class="botoes-dias" id="botoesDias"></div></div>
-  <div class="selecao-cardapio"><p>Escolha a refeição:</p><div class="botoes-refeicoes" id="botoesRefeicoes"></div></div>
+
+<div class="modal-alimento" id="modalAlimento">
+  
+  <div class="conteudo-modal-alimento">
+  <div class="cabecalho-modal-alimento">
+    
+    <h2 id="nomeAlimentoModal"></h2>
+    
+    <button type="button" id="fecharModalAlimento">&times;</button>
+  
+  </div>
+  
+  <div class="quantidade-alimento"><label for="quantidadeAlimento">Quantidade:</label>
+    
+    <input type="number" id="quantidadeAlimento" min="1"><span>g</span>
+  
+  </div>
+  
+  <div class="selecao-cardapio" id="selecaoDias"><p>Escolha o dia:</p>
+    
+    <div class="botoes-dias" id="botoesDias">
+
+    </div>
+  
+  </div>
+  
+  <div class="selecao-cardapio"><p>Escolha a refeição:</p>
+    
+    <div class="botoes-refeicoes" id="botoesRefeicoes">
+
+    </div>
+  
+  </div>
+  
   <div class="nutrientes-alimento-modal" id="nutrientesAlimentoModal"></div>
+
   <button type="button" class="botao" id="botaoConfirmarAlimento">Adicionar ao cardápio</button>
-</div></div>
+
+</div>
+
+</div>
+
 <div id="impressao"></div>
-<footer></footer>
+
+<footer>
+
+</footer>
+
 <script src="js/layout.js"></script><script src="js/taco.js"></script><script src="js/cardapio.js"></script>
+
 </body>
+
 </html>

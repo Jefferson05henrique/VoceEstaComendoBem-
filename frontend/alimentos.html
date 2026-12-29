@@ -2,14 +2,22 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alimentos</title><link rel="stylesheet" href="css/style.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alimentos</title>
+  <link rel="stylesheet" href="css/style.css">
+
 </head>
+
 <body>
+
 <header>
 
 </header>
 
 <main class="pagina">
+
   <h2>Alimentos</h2>
 
   <p class="sub">Encontre, filtre e compare os nutrientes.</p>
@@ -18,11 +26,18 @@
 
     <aside id="filtros">
 
-      <section><h3>Buscar</h3>
+      <section>
+        
+        <h3>Buscar</h3>
 
-        <div class="auto"><label>Nome<input id="busca" placeholder="Ex.: feijão" autocomplete="off"></label><ul id="sug" hidden></ul></div>
+        <div class="auto">
+          <label>Nome<input id="busca" placeholder="Ex.: feijão" autocomplete="off"></label>
+          <ul id="sug" hidden></ul>
+        </div>
 
-        <label>Categoria<select id="cat"><option value="">Todas</option></select></label>
+        <label>Categoria<select id="cat">
+          <option value="">Todas</option>
+        </select></label>
 
         <label>Bioativo ou enzima<select id="bio"><option value="">Qualquer</option></select></label>
 
@@ -32,7 +47,8 @@
 
         <label>Nutriente<select id="nut"></select></label>
 
-        <div class="dupla"><label>Condição<select id="op"><option value="min">No mínimo</option><option value="max">No máximo</option></select></label>
+        <div class="dupla"><label>Condição<select id="op"><option value="min">No mínimo</option>
+          <option value="max">No máximo</option></select></label>
         
           <label>Valor<input id="val" type="number" min="0"></label></div>
         

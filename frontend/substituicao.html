@@ -1,27 +1,86 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Substituições</title><link rel="stylesheet" href="css/style.css"></head>
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substituições</title>
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
 <body>
-<header></header>
+
+  <header>
+
+  </header>
+
 <main>
-  <section class="hero"><h2 id="tituloMes">Substituições do mês</h2><p>Frutas da época no lugar de opções mais processadas.</p><div class="grade sub-mes" id="mes"></div></section>
+
+  <section class="hero">
+    
+    <h2 id="tituloMes">Substituições do mês</h2>
+    
+    <p>Frutas da época no lugar de opções mais processadas.</p>
+    
+    <div class="grade sub-mes" id="mes"></div>
+  
+  </section>
+  
   <div class="pagina">
-    <h2>Substituições comuns</h2><p class="sub">Clique para ver a comparação completa.</p>
+  
+    <h2>Substituições comuns</h2>
+    
+    <p class="sub">Clique para ver a comparação completa.</p>
+    
     <div class="grade" id="padroes"></div>
+    
     <p class="centro"><button class="botao" id="mais">Mostrar mais</button></p>
-    <section class="painel" id="comparador"><h3>Faça a sua substituição</h3>
+    
+    <section class="painel" id="comparador">
+      
+      <h3>Faça a sua substituição</h3>
+      
       <div class="dupla-sub">
-        <div><label>Em vez de<span class="auto"><input id="nomeA" placeholder="Digite um alimento" autocomplete="off"></span></label><label>Gramas<input id="gA" type="number" min="1" value="100"></label></div>
-        <div><label>Comer<span class="auto"><input id="nomeB" placeholder="Digite outro alimento" autocomplete="off"></span></label><label>Gramas<input id="gB" type="number" min="1" value="100"></label></div>
-      </div>
-      <datalist id="nomes"></datalist>
-      <p><button class="botao" id="igualar">Igualar calorias</button> <button class="botao" id="limpar">Limpar tudo</button></p>
-      <div id="resultado"></div>
-    </section>
-    <p class="aviso">Fonte nutricional: TACO. “Melhor” depende do seu objetivo. Não substitui um nutricionista.</p>
-  </div>
-</main>
-<footer></footer>
-<script src="js/layout.js"></script><script src="js/taco.js"></script><script src="js/substituicao.js"></script>
+      
+        <div>
+          
+          <label>Em vez de<span class="auto"><input id="nomeA" placeholder="Digite um alimento" autocomplete="off">
+          </span></label>
+          
+          <label>Gramas<input id="gA" type="number" min="1" value="100"></label>
+        
+        </div>
+        
+        <div>
+          
+          <label>Comer<span class="auto"><input id="nomeB" placeholder="Digite outro alimento" autocomplete="off"></span></label>
+          <label>Gramas<input id="gB" type="number" min="1" value="100"></label></div>
+      
+        </div>
+      
+        <datalist id="nomes"></datalist>
+      
+        <p><button class="botao" id="igualar">Igualar calorias</button> <button class="botao" id="limpar">Limpar tudo</button></p>
+      
+        <div id="resultado"></div>
+    
+      </section>
+    
+      <p class="aviso">Fonte nutricional: TACO. “Melhor” depende do seu objetivo. Não substitui um nutricionista.</p>
+  
+    </div>
+
+  </main>
+
+  <footer>
+
+  </footer>
+
+  <script src="js/layout.js"></script><script src="js/taco.js"></script><script src="js/substituicao.js"></script>
+
 </body>
+
 </html>
