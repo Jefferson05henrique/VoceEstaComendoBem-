@@ -1,44 +1,97 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alimentos</title><link rel="stylesheet" href="css/style.css"></head>
+
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alimentos</title><link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-<header></header>
+<header>
+
+</header>
+
 <main class="pagina">
   <h2>Alimentos</h2>
+
   <p class="sub">Encontre, filtre e compare os nutrientes.</p>
+
   <div class="layout">
+
     <aside id="filtros">
+
       <section><h3>Buscar</h3>
+
         <div class="auto"><label>Nome<input id="busca" placeholder="Ex.: feijão" autocomplete="off"></label><ul id="sug" hidden></ul></div>
+
         <label>Categoria<select id="cat"><option value="">Todas</option></select></label>
+
         <label>Bioativo ou enzima<select id="bio"><option value="">Qualquer</option></select></label>
+
       </section>
+
       <section><h3>Filtrar por nutriente</h3>
+
         <label>Nutriente<select id="nut"></select></label>
+
         <div class="dupla"><label>Condição<select id="op"><option value="min">No mínimo</option><option value="max">No máximo</option></select></label>
-        <label>Valor<input id="val" type="number" min="0"></label></div>
-        <label>Medida<select id="un"><option value="un">g, mg, µg ou kcal</option><option value="vd">%VD</option></select></label>
-        <button class="botao" id="add">Adicionar filtro</button>
-      </section>
-      <section><h3>Atalhos</h3><div class="atalhos">
-        <button data-atalho="1,min,10">Proteína ≥ 10 g</button><button data-atalho="4,min,5">Fibra ≥ 5 g</button><button data-atalho="5,max,80">Sódio ≤ 80 mg</button><button data-atalho="0,max,50">Até 50 kcal</button>
-      </div></section>
-      <section><h3>Exibição</h3>
+        
+          <label>Valor<input id="val" type="number" min="0"></label></div>
+        
+          <label>Medida<select id="un"><option value="un">g, mg, µg ou kcal</option><option value="vd">%VD</option></select></label>
+       
+          <button class="botao" id="add">Adicionar filtro</button>
+      
+        </section>
+      
+        <section>
+          <h3>Atalhos</h3>
+          
+          <div class="atalhos">
+        
+            <button data-atalho="1,min,10">Proteína ≥ 10 g</button>
+            <button data-atalho="4,min,5">Fibra ≥ 5 g</button>
+            <button data-atalho="5,max,80">Sódio ≤ 80 mg</button>
+            <button data-atalho="0,max,50">Até 50 kcal</button>
+      </div>
+    
+    </section>
+    
+    <section>
+      <h3>Exibição</h3>
+
         <label>Valores por<select id="base"><option value="100">100 g</option><option value="porcao">Porção</option></select></label>
+
         <label>Ordenar por<select id="ordem"><option value="">Nome</option></select></label>
+        
         <label>Sentido<select id="sentido"><option value="maior">Maior primeiro</option><option value="menor">Menor primeiro</option></select></label>
+      
       </section>
+    
     </aside>
+    
     <div>
+    
       <div class="barra"><strong id="total"></strong><button class="botao" id="limpar">✕ Limpar filtros</button></div>
+    
       <div id="chips"></div>
+    
       <div class="grade" id="lista"></div>
-      <p><button class="botao" id="mais">Mostrar mais</button></p>
+    
+      <p>
+        <button class="botao" id="mais">Mostrar mais</button></p>
+    
+      </div>
+  
     </div>
-  </div>
-</main>
-<dialog id="janela" class="janela-alimento"><button class="fechar" aria-label="Fechar">✕</button><div class="corpo"></div></dialog>
-<footer></footer>
-<script src="js/layout.js"></script><script src="js/taco.js"></script><script src="js/alimentos.js"></script>
+
+  </main>
+
+  <dialog id="janela" class="janela-alimento"><button class="fechar" aria-label="Fechar">✕</button><div class="corpo"></div></dialog>
+
+  <footer>
+    
+  </footer>
+
+  <script src="js/layout.js"></script><script src="js/taco.js"></script><script src="js/alimentos.js"></script>
+
 </body>
 </html>

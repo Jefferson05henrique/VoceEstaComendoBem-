@@ -56,15 +56,27 @@ function detalhes(a,g){
   <p>1 kg rende cerca de <b>${Math.floor(1000/g)||0}</b> porções de ${g} g.</p>
   <p class="aviso">Fonte: TACO (NEPA/Unicamp). %VD com base em 2.000 kcal. Bioativos: apenas presença.</p>`;
 }
+// Favoritos e histórico (mostrados na página Minha conta)
+const lerLista=(c)=>{try{return JSON.parse(localStorage.getItem(c))||[];}catch{return [];}};
+const salvarLista=(c,l)=>{try{localStorage.setItem(c,JSON.stringify(l));}catch{/* sem armazenamento */}};
+// Põe ou tira o alimento dos favoritos
+function favoritar(nome,botao){
+  const l=lerLista("favoritos"), tem=l.includes(nome);
+  salvarLista("favoritos",tem?l.filter((n)=>n!==nome):[...l,nome]);
+  botao.textContent=tem?"♡ Favoritar":"♥ Favorito";
+}
 // Abre a janela do alimento; ao mudar a porção, recalcula sem fechar os grupos abertos
 function abrir(a){
-  $("#janela .corpo").innerHTML=`<div class="topo"><small>${a[1]}</small><h2>${a[0]}</h2><label>Porção <input type="number" id="qtd" min="1" value="${porcao(a)}"> g</label></div><div id="dados">${detalhes(a,porcao(a))}</div>`;
+  $("#janela .corpo").innerHTML=`<div class="topo"><small>${a[1]}</small><h2>${a[0]}</h2><label>Porção <input type="number" id="qtd" min="1" value="${porcao(a)}"> g</label> <button class="botao" id="fav">♡ Favoritar</button></div><div id="dados">${detalhes(a,porcao(a))}</div>`;
   $("#qtd").oninput=(e)=>{
     if(!(+e.target.value>0))return;
     const abertos=[...document.querySelectorAll("#dados details")].map((d)=>d.open);
     $("#dados").innerHTML=detalhes(a,+e.target.value);
     document.querySelectorAll("#dados details").forEach((d,k)=>d.open=abertos[k]);
   };
+  if(lerLista("favoritos").includes(a[0]))$("#fav").textContent="♥ Favorito";
+  $("#fav").onclick=(e)=>favoritar(a[0],e.target);
+  salvarLista("historico",[a[0],...lerLista("historico").filter((n)=>n!==a[0])].slice(0,8));
   $("#janela").showModal();
 }
 // Mostra até 8 sugestões abaixo do campo; nomes que começam com o texto vêm primeiro
@@ -104,3 +116,6 @@ $("#mais").onclick=()=>{limite+=24;desenhar();};
 $("#lista").onclick=(e)=>{const c=e.target.closest("[data-id]");if(c)abrir(TACO[c.dataset.id]);};
 $("#janela .fechar").onclick=()=>$("#janela").close();
 desenhar();
+// Abre direto o alimento pedido no endereço (links da Minha conta)
+const pedido=TACO.find((a)=>a[0]===new URLSearchParams(location.search).get("alimento"));
+if(pedido)abrir(pedido);

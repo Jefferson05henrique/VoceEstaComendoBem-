@@ -1,5 +1,29 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Minha conta</title><link rel="stylesheet" href="css/style.css"></head>
-<body><header></header><main class="secao"><h2>Minha conta</h2><p>Em construção.</p></main><footer></footer><script src="js/layout.js"></script></body>
+<body>
+<header></header>
+<main class="pagina">
+  <section class="perfil"><div id="avatar">?</div><div><h2 id="ola">Olá!</h2><p>Seus dados ficam só neste navegador.</p></div><span class="selo">Login em breve</span></section>
+  <div class="numeros" id="numeros"></div>
+  <section class="painel"><h3>Minha evolução</h3>
+    <label class="consentir"><input type="checkbox" id="aceite"> Aceito guardar peso e altura neste navegador para acompanhar minha evolução.</label>
+    <div class="campos"><label>Altura (cm)<input id="altura" type="number" min="100" max="250"></label><label>Peso (kg)<input id="peso" type="number" min="20" max="350" step="0.1"></label><label>Data<input id="data" type="date"></label><button class="botao" id="registrar">Registrar</button></div>
+    <p id="imc"></p><div id="grafico"></div><ul class="lista" id="pesos"></ul>
+  </section>
+  <div class="colunas">
+    <section class="painel"><h3>♥ Alimentos favoritos</h3><ul class="lista" id="favoritos"></ul></section>
+    <section class="painel"><h3>Vistos recentemente</h3><ul class="lista" id="historico"></ul></section>
+    <section class="painel"><h3>Cardápios salvos</h3><ul class="lista" id="meus"></ul></section>
+    <section class="painel"><h3>Preferências</h3>
+      <div class="campos"><label>Nome<input id="nome" maxlength="40"></label><label>Objetivo<select id="objetivo"><option>Equilíbrio</option><option>Mais leve</option><option>Ganho de massa</option><option>Vegetariano</option></select></label></div>
+      <div id="restricoes"></div><p><a href="index.html#cardapios">Ver cardápios padrão →</a></p>
+    </section>
+  </div>
+  <section class="painel"><h3>Privacidade (LGPD)</h3><p>Você pode baixar ou apagar tudo quando quiser.</p>
+    <p><button class="botao" id="exportar">Baixar meus dados</button> <button class="botao" id="apagar">Apagar tudo</button></p></section>
+</main>
+<footer></footer>
+<script src="js/layout.js"></script><script src="js/conta.js"></script>
+</body>
 </html>
