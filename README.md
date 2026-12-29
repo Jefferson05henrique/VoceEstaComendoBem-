@@ -1,303 +1,459 @@
 ﻿# Você Está Comendo Bem?
 
-Aplicação web educacional criada para aproximar o usuário das informações nutricionais dos alimentos e facilitar a organização de refeições em cardápios diários, semanais e mensais.
+Aplicação web educativa para consulta de alimentos, comparação nutricional, substituições alimentares, montagem de cardápios e acompanhamento pessoal. O projeto utiliza dados da Tabela Brasileira de Composição de Alimentos (TACO) diretamente no navegador e foi desenvolvido como uma aplicação front-end estática.
 
-> **Estado atual:** este repositório é um protótipo funcional de front-end. A interface usa dados locais simulados em JavaScript. Não há backend, banco de dados ou API conectados à aplicação em funcionamento. Os valores nutricionais são demonstrativos e não devem ser usados para diagnóstico, prescrição ou orientação médica.
+> **Estado atual:** o projeto já possui páginas, buscas, filtros, modais, persistência local e cardápios funcionais. Backend, banco de dados e API ainda não estão integrados à interface. O acompanhamento de peso é uma referência educativa para adultos e não substitui avaliação médica ou nutricional.
 
 ## Objetivo central
 
-O objetivo do projeto é oferecer uma experiência simples para:
+O objetivo do projeto é ajudar o usuário a compreender melhor os alimentos que consome e a organizar refeições de forma mais consciente.
 
-- Consultar alimentos e suas informações nutricionais.
-- Filtrar alimentos por nome e categoria.
-- Visualizar os principais macronutrientes por 100 g.
-- Montar cardápios organizados por dia e refeição.
-- Informar uma quantidade em gramas e calcular os nutrientes proporcionais.
-- Somar os nutrientes dos alimentos adicionados ao cardápio semanal.
+O sistema oferece:
 
-A ideia do projeto combina educação nutricional e organização prática de refeições. A implementação ainda é um estudo/protótipo e não substitui dados oficiais de tabelas nutricionais ou orientação de profissionais de saúde.
+- Consulta da composição nutricional de alimentos da TACO.
+- Filtros por categoria, nome, substância bioativa e nutrientes.
+- Comparação de porções e substituições alimentares.
+- Montagem de cardápios diário, semanal e mensal.
+- Cálculo proporcional dos nutrientes pela quantidade em gramas.
+- Salvamento local de cardápios e dados pessoais.
+- Exportação de dados e preparação de impressão/PDF.
+- Compartilhamento de cardápios por celular ou área de transferência.
 
-## Funcionalidades
+Os dados são aproximados e a aplicação possui avisos constantes informando que não substitui um nutricionista.
 
-### Página inicial (`frontend/index.html`)
+## Funcionalidades atuais
 
-- Apresenta o propósito do projeto e categorias alimentares.
-- Disponibiliza uma busca com sugestões via `<datalist>`.
-- Permite pesquisar os três alimentos cadastrados no conjunto demonstrativo.
-- Aceita pesquisa pelo botão ou pela tecla `Enter`.
-- Abre um modal com os nutrientes do alimento encontrado.
-- Fecha o modal pelo botão `X` ou clicando fora da caixa.
+### Página inicial — `frontend/index.html`
 
-### Página de alimentos (`frontend/alimentos.html`)
+- Apresenta o projeto e o objetivo da aplicação.
+- Exibe categorias de alimentos com seus itens.
+- Exibe cardápios padrão por objetivo:
+  - Equilíbrio;
+  - Mais leve;
+  - Ganho de massa;
+  - Vegetariano.
+- Permite abrir o conteúdo de uma categoria em uma janela modal.
+- Permite visualizar e compartilhar cardápios padrão.
+- Permite enviar o cardápio para impressão ou salvar como PDF pela opção **Salvar como PDF** do navegador.
+- Mantém cabeçalho e rodapé compartilhados em todas as páginas por meio de `base.js` e `layout.js`.
 
-- Exibe cartões para arroz branco cozido, banana prata e ovo de galinha.
-- Filtra cards em tempo real pelo texto digitado no campo de busca.
-- Filtra os cards pela categoria escolhida em um `<select>`.
-- A busca por nome ignora o emoji no nome antes da comparação.
-- Cada card possui um identificador `data-id` e informações nutricionais em atributos `data-*`.
-- O botão **Ver detalhes** busca os dados correspondentes e abre o modal nutricional.
+### Página de alimentos — `frontend/alimentos.html`
 
-O botão **Pesquisar** da página de alimentos não executa uma ação própria: a filtragem ocorre nos eventos `input` e `change` dos controles.
+- Pesquisa alimentos da TACO pelo nome.
+- Sugere até oito alimentos enquanto o usuário digita.
+- Filtra por categoria e substância bioativa ou enzima.
+- Filtra por qualquer um dos 27 nutrientes cadastrados.
+- Permite condições de no mínimo ou no máximo.
+- Permite informar o valor em unidade ou como percentual do valor diário (VD).
+- Inclui atalhos rápidos, como proteína mínima, fibra mínima, sódio máximo e energia máxima.
+- Permite visualizar valores por 100 g ou por uma porção sugerida.
+- Permite ordenar os resultados pelo nutriente escolhido.
+- Exibe os principais nutrientes em cartões.
+- Abre uma janela detalhada com grupos nutricionais expansíveis.
+- Permite mudar a porção dentro da janela sem perder quais grupos estavam abertos.
+- Permite marcar um alimento como favorito.
+- Guarda os oito últimos alimentos vistos no histórico.
+- Abre automaticamente um alimento quando recebe o parâmetro `?alimento=` na URL.
 
-### Montador de cardápios (`frontend/cardapio.html`)
+### Montador de cardápios — `frontend/cardapio.html`
 
-- Permite alternar entre visualização diária, semanal e mensal.
-- Gera uma tabela diária com cinco refeições.
-- Gera uma tabela semanal com sete dias e cinco refeições por dia.
-- Gera quatro tabelas semanais na visualização mensal.
-- Oferece quatro alimentos demonstrativos: arroz integral, feijão preto, peito de frango e salada verde.
-- Permite digitar a quantidade em gramas.
-- Permite escolher um ou mais dias e uma ou mais refeições no modal.
-- Cria um cartão dentro de cada célula selecionada da tabela.
-- Permite remover um alimento clicando sobre o cartão.
-- Recalcula os totais semanais de energia, proteína, carboidratos e fibras.
+- Permite alternar entre os períodos diário, semanal e mensal.
+- Monta o cardápio com café da manhã, almoço, lanche, jantar e ceia.
+- Pesquisa alimentos em tempo real e apresenta sugestões da TACO.
+- Permite informar a quantidade em gramas.
+- Permite selecionar dias e refeições na janela de inclusão.
+- Permite incluir um alimento em várias combinações de dia e refeição.
+- Permite remover um alimento diretamente pela tabela.
+- Calcula energia, proteína, carboidratos, gorduras, fibras, cálcio, ferro e sódio.
+- Exibe média por dia preenchido nos períodos semanal e mensal.
+- Permite salvar o cardápio atual no navegador.
+- Permite abrir ou excluir cardápios previamente salvos.
+- Permite limpar todo o cardápio do período aberto.
+- Permite baixar o cardápio pela impressão do navegador.
+- Permite compartilhar pelo Web Share ou copiar o texto para a área de transferência.
 
-A seleção usa o conjunto próprio de `alimentosCardapio`, diferente dos três alimentos cadastrados em `dadosAlimentos`. Por isso, os dados das telas ainda não estão unificados.
+No modo diário, o dia é representado como `Hoje`. O modo semanal contém os sete dias da semana e o modo mensal cria 30 dias numerados.
 
-### Indicadores e áreas preparadas
+### Substituições — `frontend/substituicao.html`
 
-- Existem campos visuais para veredito, Kcal, proteína, carboidratos e fibras.
-- Existem áreas reservadas para altura, peso, IMC, peso atual e opinião do usuário.
-- Os elementos `<canvas>` representam locais preparados para futuros gráficos.
-- O estado do cardápio é temporário e desaparece ao recarregar a página.
+- Exibe substituições alimentares comuns.
+- Considera substituições de frutas pela safra do mês atual.
+- Permite fixar um mês durante o desenvolvimento usando `MES_FIXO`.
+- Permite clicar em uma substituição padrão e abrir o comparador preenchido.
+- Compara duas porções em relação a energia, proteína, carboidratos, gorduras, gordura saturada, fibra, sódio, colesterol, cálcio, ferro, potássio e vitamina C.
+- Calcula automaticamente uma porção do alimento novo com calorias equivalentes ao alimento original.
+- Exibe prós, contras, aumentos, diminuições e valores iguais ou sem dado.
+- Mostra quais valores são favoráveis ou desfavoráveis de acordo com o objetivo básico da comparação.
+
+A classificação é educativa e não determina que uma substituição seja adequada para todos os objetivos e condições de saúde.
+
+### Minha conta — `frontend/estudos.html`
+
+Apesar do nome do arquivo continuar `estudos.html`, o menu apresenta esta página como **Minha conta**.
+
+- Exibe nome, objetivo, favoritos e quantidade de cardápios salvos.
+- Permite salvar nome e objetivo pessoal.
+- Permite registrar preferências: lactose, glúten, frutos do mar e amendoim.
+- Permite consentir o armazenamento local de peso e altura.
+- Calcula o IMC de adultos com as últimas medidas registradas.
+- Exibe faixa aproximada de referência conforme critérios gerais da OMS.
+- Desenha um gráfico de evolução do peso em SVG, sem biblioteca gráfica.
+- Permite remover registros de peso individualmente.
+- Exibe favoritos, histórico recente e cardápios salvos.
+- Permite exportar todos os dados em JSON.
+- Permite apagar todos os dados locais da aplicação.
+
+Os dados são armazenados no `localStorage` deste navegador. Não há login nem servidor nesta versão.
+
+## Base nutricional
+
+### Tabela TACO
+
+O arquivo `frontend/js/taco.js` contém o conjunto principal de dados. A constante `TACO` representa alimentos da Tabela Brasileira de Composição de Alimentos, 4ª edição, com valores aproximados por 100 g.
+
+Cada linha segue a estrutura:
+
+```text
+[nome, categoria, energia, proteínas, carboidratos, gorduras totais, fibras,
+ outros valores nutricionais da TACO]
+```
+
+O arquivo `frontend/js/alimentos.js` converte essas posições em rótulos comprensíveis e em unidades como kcal, g, mg e µg.
+
+Comportamentos importantes dos dados:
+
+- Valores ausentes são representados como `null` ou não possuem dado na fonte.
+- A sigla `Tr` representa traço e é tratada como zero nos cálculos.
+- Todos os cálculos proporcionais são feitos pela fórmula `valor_por_100g × gramas ÷ 100`.
+- A presença de substâncias bioativas é informativa; a TACO não fornece valores medidos dessas substâncias na maior parte dos casos.
+
+Os valores não devem ser usados como receita clínica ou prescrição individual.
+
+## Tecnologias
+
+### Utilizadas
+
+- **HTML5:** estrutura das páginas, formulários, tabelas, diálogos e seções.
+- **CSS3:** tema visual, Flexbox, Grid, responsividade, estados visuais e impressão.
+- **JavaScript puro:** manipulação do DOM, eventos, cálculos e persistência local.
+- **SVG:** gráfico da evolução de peso na área Minha conta.
+- **Web APIs:** `localStorage`, `dialog`, `navigator.share`, área de transferência, impressão e `window.print()`.
+- **Python `http.server`:** servidor estático opcional para executar o projeto localmente.
+- **MySQL:** esquema inicial definido, mas ainda não conectado à aplicação.
+
+### Não utilizadas nesta versão
+
+- React, Vue, Angular ou outro framework JavaScript.
+- Node.js ou processo de build.
+- TypeScript.
+- Biblioteca de gráficos.
+- Biblioteca de componentes ou framework CSS.
+- API REST ou framework web Python.
+- ORM ou driver Python de banco de dados.
+- Testes automatizados.
+- Sistemas de login ou autenticação.
+
+Não existe `package.json`, portanto não é necessário executar `npm install`.
 
 ## Como executar
 
-Não há instalação de pacotes de front-end. Os módulos JavaScript exigem que os arquivos sejam servidos por HTTP; abrir uma página diretamente com `file://` pode impedir o carregamento correto dos módulos.
-
-Na pasta raiz do projeto:
+O projeto pode ser servido por HTTP na pasta raiz:
 
 ```bash
 python -m http.server 5500
 ```
 
-Alternativas no Windows:
+No Windows, também pode ser usado:
 
 ```powershell
 py -m http.server 5500
 ```
 
-Em seguida, acesse:
+Depois, acesse:
 
 - [Página inicial](http://localhost:5500/frontend/index.html)
-- [Consulta de alimentos](http://localhost:5500/frontend/alimentos.html)
-- [Montador de cardápios](http://localhost:5500/frontend/cardapio.html)
+- [Alimentos](http://localhost:5500/frontend/alimentos.html)
+- [Cardápio](http://localhost:5500/frontend/cardapio.html)
+- [Substituições](http://localhost:5500/frontend/substituicao.html)
+- [Minha conta](http://localhost:5500/frontend/estudos.html)
 
-Para encerrar o servidor, pressione `Ctrl+C` no terminal.
+Pressione `Ctrl+C` no terminal para encerrar o servidor.
 
-## Tecnologias e bibliotecas
-
-### Utilizadas atualmente
-
-- **HTML5:** estrutura semântica das páginas, formulários, tabelas e modais.
-- **CSS3:** variáveis de tema, Flexbox, Grid, estados `hover`, responsividade e estilos dos modais/tabelas.
-- **JavaScript puro:** manipulação do DOM, eventos, filtros, modais, módulos ES e cálculos. Não há framework como React, Vue ou Angular.
-- **Módulos JavaScript ES:** usados pelo cardápio com `import` e `export`.
-- **Python — servidor local:** o módulo padrão `http.server` disponibiliza os arquivos durante o desenvolvimento.
-- **MySQL:** representado pela estrutura inicial em `database/schema.sql`; ainda não está conectado ao front-end.
-
-### Não utilizadas atualmente
-
-- Framework CSS.
-- Biblioteca de gráficos.
-- Biblioteca de busca ou manipulação de dados.
-- Framework ou servidor Python para API.
-- ORM ou driver Python para banco de dados.
-- Testes automatizados ou bundler de front-end.
-
-Por isso, não há um `package.json`, `npm install` ou processo de compilação.
+O uso de servidor HTTP é recomendado principalmente por consistência no carregamento dos arquivos JavaScript e no comportamento de módulos, navegação e parâmetros da URL.
 
 ## Estrutura do projeto
 
 ```text
 VoceEstaComendoBem/
 ├── backend/
-│   ├── app.py                 # Reservado para a API; ainda vazio
-│   └── requirements.txt       # Reservado para dependências Python; ainda vazio
+│   ├── app.py                 # Reservado para API; atualmente vazio
+│   └── requirements.txt       # Reservado para dependências Python; vazio
 ├── comentarios/
-│   ├── comentarios.md         # Observações do processo de desenvolvimento
-│   └── minhaVersao.html       # Versão experimental da interface
+│   ├── comentarios.md         # Notas pessoais sobre o desenvolvimento
+│   └── minhaVersao.html       # Versão experimental anterior
 ├── data/
-│   └── alimentos.csv          # Reservado para dados; atualmente vazio
+│   └── alimentos.csv          # Arquivo reservado; atualmente vazio
 ├── database/
-│   ├── schema.sql             # Modelo inicial das tabelas MySQL
-│   └── seed.sql               # Reservado para carga inicial; atualmente vazio
+│   ├── schema.sql             # Modelo inicial do banco MySQL
+│   └── seed.sql               # Dados iniciais; atualmente vazio
 ├── frontend/
-│   ├── index.html             # Página inicial e busca rápida
-│   ├── alimentos.html         # Consulta e filtros de alimentos
-│   ├── cardapio.html          # Montador diário, semanal e mensal
-│   ├── estudos.html           # Arquivo vazio e não integrado
-│   ├── substituicao.html      # Arquivo vazio e não integrado
+│   ├── index.html             # Página inicial, categorias e cardápios padrão
+│   ├── alimentos.html         # Consulta, filtros e detalhes nutricionais
+│   ├── cardapio.html          # Montador de cardápios
+│   ├── substituicao.html      # Comparação e substituições
+│   ├── estudos.html           # Área pessoal, evolução e LGPD
 │   ├── css/
-│   │   └── style.css          # Tema e layout compartilhados
+│   │   └── style.css          # Variáveis, tema, layout e responsividade
 │   └── js/
-│       ├── dados.js           # Conjunto de dados usado na consulta
-│       ├── alimentos.js       # Filtros por nome e categoria
-│       ├── modal.js           # Modal da página de alimentos
-│       ├── modalIndex.js      # Busca e modal da página inicial
-│       ├── cardapio.js        # Integração, eventos e fluxo principal do cardápio
-│       ├── cardapioAlimento.js# Cria cartões e converte nutrientes pela quantidade
-│       ├── cardapioSelecao.js # Controla os botões de dia e refeição
-│       ├── cardapioSemanal.js # Gera a estrutura da tabela semanal
-│       └── contascardapio.js   # Soma os nutrientes por célula e por tabela
+│       ├── layout.js          # Gera cabeçalho, navegação e rodapé
+│       ├── base.js            # Versão alternativa/antiga de layout
+│       ├── taco.js            # Dados TACO por 100 g
+│       ├── inicio.js          # Categorias e cardápios padrão da página inicial
+│       ├── alimentos.js       # Filtros, ordenação, modais e favoritos
+│       ├── cardapio.js        # Montagem, cálculo, persistência e compartilhamento
+│       ├── substituicao.js    # Comparação e frutas da safra
+│       ├── conta.js           # Perfil, IMC, peso, listas e LGPD
+│       ├── dados.js           # Dados antigos da primeira versão
+│       ├── modalIndex.js      # Modal antigo da página inicial
+│       └── modal.js           # Modal antigo da página de alimentos
 └── README.md
 ```
 
 ## Ligações entre arquivos
 
-### `index.html`
+### Layout compartilhado
 
-- Carrega `css/style.css`.
-- Carrega `js/dados.js` e depois `js/modalIndex.js`.
-- `dados.js` fornece o array `dadosAlimentos`.
-- `modalIndex.js` encontra um alimento, preenche os elementos do modal e controla os eventos da busca.
+- `layout.js` preenche os elementos vazios `<header>` e `<footer>` de todas as páginas novas.
+- A constante `PAGINAS` define início, alimentos, cardápio, substituições e minha conta.
+- A página atual recebe a classe `ativa` no link correspondente.
+- `base.js` contém uma versão anterior de construção de cabeçalho e rodapé e não é usado pelas páginas mais novas.
 
-### `alimentos.html`
+### Página inicial
 
-- Carrega `css/style.css`.
-- Carrega `js/dados.js`, `js/alimentos.js` e `js/modal.js`, nesta ordem.
-- `dados.js` fornece os dados utilizados pelo modal.
-- `alimentos.js` lê o campo de busca e o filtro de categoria e altera `display` dos cards.
-- `modal.js` associa cada botão **Ver detalhes** ao item correspondente.
+- `index.html` carrega `layout.js`, `base.js` e `inicio.js`.
+- `inicio.js` depende de `base.js`, que contém `BASE` e `CARDAPIOS`.
+- `inicio.js` usa `<dialog id="janela">` para categorias e cardápios padrão.
+- `window.print()` envia o cardápio da área `#impressao` para impressão/PDF.
 
-### `cardapio.html`
+### Alimentos
 
-- Carrega `css/style.css`.
-- Carrega `js/cardapio.js` como módulo ES.
-- `cardapio.js` importa:
-  - `calcularNutrientesSemana` de `contascardapio.js`;
-  - `criarTabelaSemanal` de `cardapioSemanal.js`;
-  - `configurarSelecaoCardapio` de `cardapioSelecao.js`;
-  - `criarCartaoAlimento` de `cardapioAlimento.js`.
-- Todo o fluxo depende de IDs presentes no HTML, como `campoBusca`, `botaoAdicionarAlimento`, `modalAlimento` e `tabelaSemanal`.
+- `alimentos.html` carrega `layout.js`, `taco.js` e `alimentos.js`.
+- `taco.js` fornece o array global `TACO`.
+- `alimentos.js` cria filtros, cartões, detalhes, favoritos e histórico.
+- Os links da área pessoal usam `alimentos.html?alimento=Nome` e reabrem o alimento no modal.
+
+### Cardápio
+
+- `cardapio.html` carrega `layout.js`, `taco.js` e `cardapio.js`.
+- `cardapio.js` usa o array `TACO` para pesquisar e calcular nutrientes.
+- A tabela recebe itens por dia e refeição.
+- Os rascunhos são gravados em `cardapios-v1`.
+- As cópias nomeadas são gravadas em `cardapios-salvos`.
+- Tanto a tabela quanto os totais são recriados com base no estado em memória.
+
+### Substituições
+
+- `substituicao.html` carrega `layout.js`, `taco.js` e `substituicao.js`.
+- `substituicao.js` encontra cada nome da substituição dentro de `TACO`.
+- O comparador calcula cada nutriente das listas `NUT` e `comparar()`.
+- As frutas de safra são escolhidas pelo mês atual ou pela constante `MES_FIXO`.
+
+### Minha conta
+
+- `estudos.html` carrega `layout.js` e `conta.js`.
+- `conta.js` usa `localStorage` para perfil, pesos, favoritos, histórico e cardápios.
+- `favoritos` e `historico` são escritos pela página de alimentos.
+- `cardapios-salvos` é escrito pela página de cardápio.
+- O gráfico é construído como uma linha SVG sem nenhuma biblioteca externa.
 
 ## Funções JavaScript importantes
 
-### Consulta de alimentos
+### Dados e constantes principais
 
-- `filtrarAlimentos()` — combina o texto digitado e a categoria escolhida e mostra ou oculta cada card.
-- `buscarEAbrirModal(termoDigitado)` — procura um alimento exato em `dadosAlimentos` e abre o modal correspondente.
-- `exibirModal(alimento)` — escreve nome, categoria e nutrientes nos elementos do modal.
-- `esconderModal()` — oculta o modal da página inicial.
+- `TACO` — conjunto completo de alimentos e nutrientes por 100 g.
+- `N` — nomes, unidades e percentuais de referência dos nutrientes exibidos na página de alimentos.
+- `NUTRIENTES` — nutrientes calculados pelo cardápio.
+- `REFEICOES` — lista das cinco refeições disponíveis.
+- `PERIODOS` — períodos diário, semanal e mensal e os respectivos dias.
+- `PADROES` — substituições comuns predefinidas.
+- `SAFRA` — frutas sugeridas por mês.
+- `CHAVES` — chaves locais exportadas pela área Minha conta.
 
-### Montador de cardápios
+### Página de alimentos
 
-- `criarTabelaDiaria()` — monta uma linha com as cinco refeições do dia.
-- `criarTabelaSemanal()` — gera o cabeçalho e as células dos sete dias da semana.
-- `criarCardapioMensal()` — cria quatro blocos de tabelas semanais.
-- `configurarSelecaoCardapio()` — registra a seleção dos botões de dia e refeição.
-- `obterSelecao()` — devolve os arrays de dias e refeições selecionados.
-- `criarCartaoAlimento(alimento, quantidade)` — calcula nutrientes proporcionais a `quantidade / 100` e cria o cartão removível.
-- `calcularNutrientesDia(celula)` — soma os valores armazenados em `dataset` dentro de uma célula.
-- `calcularNutrientesDiario(tabela)` — soma os nutrientes das células da tabela diária.
-- `calcularNutrientesSemana(tabela)` — percorre todas as células semanais e soma os nutrientes.
+- `normal()` — remove acentos e converte textos para comparação.
+- `combina()` — permite pesquisa por todas as palavras digitadas.
+- `porcao()` — devolve a porção padrão da categoria.
+- `valor()` — calcula o nutriente proporcional aos gramas.
+- `passa()` — valida busca, categoria, substância e filtros ativos.
+- `desenhar()` — filtra, ordena e renderiza os cartões.
+- `linha()` — monta um nutriente, barra percentual e VD.
+- `detalhes()` — cria a janela completa do alimento.
+- `favoritar()` — adiciona ou remove o alimento dos favoritos.
+- `abrir()` — mostra os detalhes e atualiza o histórico.
+- `adicionar()` — inclui um filtro de nutriente.
 
-### Cálculo proporcional
+### Página de cardápio
 
-Os valores são armazenados por 100 g. Para uma porção de `q` gramas, o fator aplicado é:
+- `somar()` — soma os nutrientes de uma lista de itens.
+- `tabela()` — cria a estrutura HTML do período atual.
+- `totais()` — calcula totais e médias por dia preenchido.
+- `desenhar()` — atualiza tabela, resultados e cardápios salvos.
+- `sugerir()` — procura alimentos no TACO e monta sugestões.
+- `abrirModal()` — abre o modal e prepara dias, refeições e quantidade.
+- `confirmar()` — inclui o alimento em todas as seleções válidas.
+- `guardar()` — salva uma cópia nomeada no `localStorage`.
+- `baixarPdf()` — monta uma área temporária e chama a impressão.
+- `compartilhar()` — usa Web Share ou copia o texto.
+- `atualizar()` — grava o rascunho atual e redesenha a página.
 
-```text
-q / 100
-```
+### Substituições
 
-Exemplo: uma porção de 250 g multiplica cada nutriente por `250 / 100`, ou seja, `2,5`.
+- `buscar()` — encontra um alimento pelo nome exato no TACO.
+- `valor()` — calcula o valor de um nutriente proporcional à porção.
+- `comparar()` — diferencia os dois lados de uma substituição.
+- `cartao()` — cria o resumo visual de uma substituição.
+- `mostrar()` — monta os dois lados e os blocos de comparação completa.
+- `igualar()` — ajusta a porção da opção nova para calorias equivalentes.
 
-## Dados demonstrativos
+### Minha conta
 
-`frontend/js/dados.js` contém `dadosAlimentos`, usado pelas páginas de consulta:
+- `ler()` e `gravar()` — encapsulam leitura e escrita no `localStorage`.
+- `imc()` — calcula o IMC com peso e altura mais recentes.
+- `grafico()` — transforma os registros em SVG.
+- `lista()` — desenha uma lista removível.
+- `registrar()` — valida consentimento, altura, peso e data.
+- `preferencias()` — salva nome, objetivo e restrições.
+- `exportar()` — gera o arquivo `meus-dados.json`.
+- `desenhar()` — atualiza indicadores e todas as listas da página.
 
-- Arroz branco cozido;
-- Banana prata;
-- Ovo de galinha.
+## Tags e atributos HTML importantes
 
-`frontend/js/cardapio.js` contém `alimentosCardapio`, usado pelo montador:
+- `<header>` e `<nav>` — cabeçalho e navegação compartilhados.
+- `<main>` e `<section>` — estrutura do conteúdo principal.
+- `<aside>` — painel lateral de filtros dos alimentos.
+- `<dialog>` — modal para detalhes, categorias e cardápios padrão.
+- `<input>`, `<select>` e `<datalist>` — busca, filtros, porções e sugestões.
+- `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>` e `<td>` — cardápios em forma de tabela.
+- `<details>` e `<summary>` — grupos nutricionais expansíveis.
+- `<button>` — filtros, atalhos, inclusão, remoção e exportação.
+- `<canvas>` não está em uso atualmente; o gráfico de peso é SVG.
+- `<svg>`, `<polyline>`, `<circle>` e `<text>` — desenho do gráfico de evolução.
+- `<footer>` — rodapé compartilhado com navegação e informações de contato.
 
-- Arroz integral;
-- Feijão preto;
-- Peito de frango;
-- Salada verde.
+### Atributos relevantes
 
-Os conjuntos são independentes e mantêm valores diferentes em sua estrutura. Nenhum dos dois é atualmente alimentado por `data/alimentos.csv`, pela API ou pelo banco MySQL.
+- `id` — conecta elementos JavaScript a partes específicas da página.
+- `class` — aplica estilos compartilhados e estados como `.ativo`, `.selecionado` e `.aviso`.
+- `data-id` — associa cartões e sugestões a um índice da TACO.
+- `data-periodo` — alterna os tipos de cardápio.
+- `data-dia` e `data-refeicao` — selecionam posição do alimento no cardápio.
+- `data-uid` — identifica cada alimento inserido na tabela para remoção.
+- `data-lista` e `data-i` — identificam substituições padrão ou da safra.
+- `autocomplete="off"` — evita sugestões estranhas em campos personalizados.
+- `aria-label` — melhora a descrição de controles sem texto visual.
+- `type="module"` não é usado: os scripts são carregados normalmente na página.
 
-## Modelo inicial do banco de dados
+## CSS
 
-`database/schema.sql` cria o banco `voce_esta_comendo_bem` e define:
+O arquivo `frontend/css/style.css` concentra o projeto visual.
 
-- `categorias` — categorias dos alimentos;
-- `alimentos` — nome, categoria, tipo, descrição e código de fonte;
-- `nutrientes` — nome e unidade de medida;
-- `composicao_nutricional` — valor do nutriente por 100 g;
-- `medidas` — medidas caseiras e seu peso em gramas.
+Principais recursos:
 
-Relacionamentos principais:
+- Variáveis de tema em `:root`.
+- Cores compartilhadas e reset global.
+- Cabeçalho, navegação e rodapé.
+- Páginas de hero, categorias e cartões.
+- Layouts com Flexbox e Grid.
+- Modais e diálogos.
+- Tabelas de cardápios.
+- Botões, chips, atalhos e feedback visual.
+- Área de perfil e evolução.
+- Ajustes responsivos para telas menores.
+- Estilos específicos para impressão e geração de PDF.
 
-- `alimentos.categoria_id` → `categorias.id`;
-- `composicao_nutricional.alimento_id` → `alimentos.id`;
-- `composicao_nutricional.nutriente_id` → `nutrientes.id`;
+## Persistência no navegador
+
+Chaves atuais do `localStorage`:
+
+- `perfil` — nome, objetivo, restrições, altura e consentimento.
+- `pesos` — registros de peso com data.
+- `favoritos` — nomes marcados como favoritos.
+- `historico` — últimos alimentos vistos.
+- `cardapios-v1` — rascunho dos três períodos.
+- `cardapios-salvos` — cópias nomeadas dos cardápios.
+
+A limpeza de todos esses dados está disponível no botão **Apagar tudo** da página Minha conta.
+
+## Banco de dados
+
+`database/schema.sql` cria o banco `voce_esta_comendo_bem` e contém as tabelas:
+
+- `categorias` — nome e descrição da categoria.
+- `alimentos` — nome, categoria, tipo, descrição e código de fonte.
+- `nutrientes` — nome e unidade do nutriente.
+- `composicao_nutricional` — valor por 100 g de um nutriente.
+- `medidas` — medida caseira e peso em gramas.
+
+Relacionamentos:
+
+- `alimentos.categoria_id` → `categorias.id`.
+- `composicao_nutricional.alimento_id` → `alimentos.id`.
+- `composicao_nutricional.nutriente_id` → `nutrientes.id`.
 - `medidas.alimento_id` → `alimentos.id`.
 
-A restrição `UNIQUE (alimento_id, nutriente_id)` impede duplicação do mesmo nutriente para o mesmo alimento. `database/seed.sql` e `data/alimentos.csv` estão vazios.
+A restrição `UNIQUE (alimento_id, nutriente_id)` impede duplicidade de nutriente para um mesmo alimento.
 
-## Tags HTML importantes
+Neste momento:
 
-- `<header>` e `<nav>` — cabeçalho e navegação compartilhada.
-- `<main>` — conteúdo principal de cada página.
-- `<section>` — agrupa áreas como busca, categorias e montagem do cardápio.
-- `<input>` — busca, quantidade e opinião do usuário.
-- `<datalist>` — fornece sugestões ao campo de busca.
-- `<select>` e `<option>` — filtro de categorias.
-- `<button>` — ações de busca, pesquisa, seleção e confirmação.
-- `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>` e `<td>` — estrutura dos cardápios.
-- `<div class="modal...">` — overlay visual dos modais.
-- `<canvas>` — área reservada para futuros gráficos.
-- `<footer>` — rodapé das páginas.
+- `backend/app.py` está vazio.
+- `backend/requirements.txt` está vazio.
+- `database/seed.sql` está vazio.
+- `data/alimentos.csv` está vazio.
+- Não há migração, API ou conexão ativa com MySQL.
 
-### Atributos importantes
+## Comentários existentes no código
 
-- `id` — identifica elementos únicos consultados pelo JavaScript com `getElementById()`.
-- `class` — agrupa elementos estilizados pelo CSS e selecionados com `querySelector()`.
-- `data-id` — identifica o alimento associado a cada card.
-- `data-categoria`, `data-dia` e `data-refeicao` — classificam cards e células.
-- `data-energia`, `data-proteina`, `data-carboidrato`, `data-fibras` — armazenam valores úteis ao cálculo.
-- `type="module"` — permite importar e exportar funções no cardápio.
-- `list="listaAlimentos"` — conecta um campo de busca ao respectivo `<datalist>`.
+- `taco.js` documenta que os valores correspondem à TACO e são por 100 g.
+- `layout.js` explica que a navegação e o rodapé podem ser editados em um único arquivo.
+- `inicio.js` explica cálculo do dia, composição dos cardápios, compartilhamento e impressão.
+- `alimentos.js` marca a relação entre posições da TACO, porções, filtros e valores diários.
+- `cardapio.js` separa dados, cálculo, tabela, sugestões, modal e persistência em blocos comentados.
+- `substituicao.js` explica safra, classificação dos nutrientes, prós, contras e equivalência calórica.
+- `conta.js` destaca LGPD, proteção de texto, cálculo do IMC, gráfico e remoção de dados.
+- `schema.sql` identifica tabelas, chaves e valores por 100 g.
+- `comentarios/comentarios.md` registra observações pessoais do processo de desenvolvimento.
 
-## Comentários precisos no código
+O projeto contém comentários educativos e técnicos que ajudam a localizar cada parte da lógica. Parte dos comentários antigos representa o processo de aprendizagem do autor, não documentação da implementação atual.
 
-- Blocos em HTML explicam seções, tabelas, modais e seleções.
-- `dados.js` organiza objetos com ID, nome, categoria e nutrientes.
-- `alimentos.js` separa `correspondeNome` e `correspondeCategoria` dentro do filtro.
-- `cardapioAlimento.js` calcula o fator da quantidade e preenche `dataset`.
-- `contascardapio.js` inicializa os totais com zero e soma os cards de cada célula.
-- `cardapioSemanal.js` cria dinamicamente as linhas da semana com `map()` e template strings.
-- `schema.sql` marca chaves primárias, estrangeiras, restrições e o campo usado por 100 g.
+## Estado atual e limitações
 
-Trechos comentados em `modal.js` representam uma implementação anterior e não são executados; a lógica ativa está no restante do arquivo.
-
-## Estado conhecido do projeto
-
-- Integração incompleta: não existe backend Flask/FastAPI ou conexão MySQL ativa.
-- Dados duplicados: a consulta e o cardápio possuem conjuntos separados de alimentos.
-- Navegação incompleta: os links **Substituições** apontam para `substituicoes.html`, enquanto o arquivo existente é `substituicao.html`.
-- Arquivos vazios: `estudos.html`, `substituicao.html`, `backend/app.py`, `backend/requirements.txt`, `data/alimentos.csv` e `database/seed.sql`.
-- Cardápio parcial: a adição, remoção e soma semanal estão implementadas; veredito, IMC, peso atual e gráficos ainda não possuem cálculo real.
-- Erro de integração observado no JavaScript: `cardapio.js` atualiza elementos chamados `resultadoKcal`, `resultadoProteina`, `resultadoCarboidratos` e `resultadoFibras`, mas essas constantes não aparecem inicializadas nesse arquivo. Antes da soma semanal funcionar de forma confiável, elas devem ser obtidas com `getElementById()` ou conectadas ao HTML correspondente.
-- Sem testes automatizados: não há configuração formal de testes, lint ou CI.
-- Sem persistência: alterações não são gravadas em banco ou armazenamento local.
+- Não há backend ou API ativa.
+- Os dados nutricionais são carregados por JavaScript no navegador.
+- Não existe banco de dados conectado.
+- Não existe sistema real de login.
+- O perfil e os cardápios não são sincronizados entre dispositivos.
+- O esquema MySQL é apenas uma base preparada para integração futura.
+- `data/alimentos.csv` e `database/seed.sql` ainda não estão preenchidos.
+- O gráfico não considera músculos, gestação ou outras condições especiais.
+- Os dados da TACO foram integrados diretamente ao front-end e podem ser ampliados ou revisados.
+- Algumas referências visuais podem exigir ajuste; os arquivos antigos `dados.js` e `modalIndex.js` não são necessários para a versão principal da página inicial.
 
 ## Próximos passos recomendados
 
-1. Conectar o front-end a uma API Python.
-2. Executar o esquema MySQL e adicionar dados iniciais validados.
-3. Unificar os conjuntos de alimentos em uma única fonte de dados.
-4. Corrigir a inicialização dos elementos de resultados do cardápio semanal.
-5. Implementar cálculo correto para os totais diário e mensal.
-6. Adicionar validação de dados, tratamento de erros e estados vazios.
-7. Implementar persistência de cardápios.
-8. Corrigir links e concluir as páginas de substituições e estudos.
-9. Implementar testes unitários para cálculos e testes de navegação para as páginas.
-10. Substituir os valores demonstrativos por uma fonte nutricional documentada.
+1. Criar uma API Python para servir os dados da TACO.
+2. Migrar os dados para MySQL ou outro banco relacional.
+3. Preencher `database/seed.sql` e validar os registros.
+4. Conectar perfil, peso e cardápios ao banco.
+5. Implementar autenticação e contas reais.
+6. Substituir dados locais da TACO pela API depois da migração.
+7. Criar testes unitários para cálculo proporcional, filtros e substituições.
+8. Revisar acessibilidade, contraste e navegação por teclado.
+9. Validar todas as referências nutricionais com profissionais e fontes oficiais.
+10. Implementar sincronização entre dispositivos e proteção adequada dos dados pessoais.
 
-## Aviso nutricional
+## Aviso nutricional e de privacidade
 
-Os valores exibidos são dados demonstrativos, não foram vinculados a uma fonte pública ou oficial neste repositório e não têm validação clínica. Não devem ser usados para diagnósticos, prescrição de dieta, cálculo de necessidade individual ou tomada de decisão em saúde sem validação profissional.
+A aplicação fornece informações educativas aproximadas. Não fornece diagnóstico, prescrição, plano alimentar individual ou orientação clínica.
+
+Os dados pessoais desta versão permanecem no navegador e podem ser baixados ou apagados pela página Minha conta. Não são enviados automaticamente para um servidor.
