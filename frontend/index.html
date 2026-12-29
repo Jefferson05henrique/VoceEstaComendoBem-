@@ -46,37 +46,9 @@
 
         </section>
 
-        <section class="categorias">
-
-            <h2>Explore por categoria</h2>
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3>FRUTAS</h3>
-                    <p>Frutas frescas e seus derivados.</p>
-                </div>
-
-                <div class="card">
-                    <h3>CEREAIS</h3>
-                    <P>Arroz, Aveia, Milho e derivados.</P>
-                </div>
-
-                <div class="card">
-                    <h3>VERDURAS E LEGUMES</h3>
-                    <p>Hortaliças, legumes e vegetais.</p>
-                </div>
-
-                <div class="card">
-                    <h3>CARNES E OVOS</h3>
-                    <p>Carnes, aves, peixes e ovos.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
+        <section class="secao"><h2>Explore por categoria</h2><div class="grade" id="categorias"></div></section>
+<section class="secao"><h2>Cardápios padrão por objetivo</h2><p class="aviso">Exemplos educativos, não específicos para você.</p><div class="grade" id="cardapios"></div></section>
+</main>
 
     <div id="modalDetalhes" class="modal">
         <div class="modal-conteudo">
@@ -103,6 +75,11 @@
     <script src="js/dados.js"></script>
     <script src="js/modalIndex.js"></script>
 
+<dialog id="janela"><button class="fechar" aria-label="Fechar">✕</button><div class="corpo"></div></dialog>
+<div id="impressao"></div>
+<script src="js/layout.js"></script>
+<script src="js/base.js"></script>
+<script src="js/inicio.js"></script>
 </body>
 
 </html>

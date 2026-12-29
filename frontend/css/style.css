@@ -24,53 +24,12 @@ body {
     color: var(--preto);
 }
 
-header {
-    padding: 20px 50px;
-    background-color: var(--vinho);
-    color: var(--branco);
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
 
-header h1 {
-    font-size: 24px;
-}
 
-nav {
-    display: flex;
-    gap: 25px;
-}
 
-nav a {
-    text-decoration: none;
-    color: var(--branco);
-    font-weight: bold;
-}
 
-.hero {
-    padding: 90px 20px;
-    text-align: center;
-    background-color: var(--branco);
-}
 
-.hero h2 {
-    max-width: 800px;
-    margin: 0 auto;
-
-    color: var(--vinho);
-    font-size: 42px;
-    line-height: 1.2;
-}
-
-.hero p {
-    max-width: 650px;
-    margin: 20px auto 0;
-
-    font-size: 18px;
-    line-height: 1.6;
-}
 
 .busca {
     display: flex;
@@ -161,13 +120,6 @@ nav a {
     line-height: 1.5;
 }
 
-footer {
-    margin-top: 50px;
-    padding: 20px;
-    text-align: center;
-    background-color: var(--vinho);
-    color: var(--branco);
-}
 
 /* alimentos.html */
     .pagina-alimentos {
@@ -1009,3 +961,42 @@ footer {
 .cardapio-diario .busca-alimento label {
     color: var(--cinza);
 }
+/* ===== Menu, banner, categorias, cardápios padrão e rodapé ===== */
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 5%;background:var(--vinho);box-shadow:0 4px 16px #0003}
+.logo{color:var(--branco);font-size:1.4rem;font-weight:bold;text-decoration:none}
+.logo span{color:var(--azul)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:var(--branco);text-decoration:none;padding:8px 16px;border-radius:30px;transition:.25s}
+nav a:hover,nav a.ativa{background:var(--roxo);transform:translateY(-2px)}
+/* Coloque sua foto em assets/images/banner.jpg */
+.hero{text-align:center;padding:90px 20px;color:var(--branco);background:linear-gradient(#6a040fbb,#9d4eddaa),url("../assets/images/banner.jpg") center/cover,var(--vinho)}
+.hero h2{font-size:2.2rem;margin-bottom:10px}
+.hero p{margin-bottom:24px}
+.secao{max-width:1100px;margin:auto;padding:50px 20px;text-align:center}
+.secao h2{color:var(--vinho);margin-bottom:24px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.categoria,.cartao{font:inherit;cursor:pointer;background:var(--branco);border:2px solid transparent;border-radius:16px;box-shadow:0 4px 14px #0001;transition:.25s}
+.categoria:hover,.cartao:hover{transform:translateY(-6px);border-color:var(--roxo)}
+.categoria{padding:28px 12px;color:var(--vinho);font-weight:bold;border-top:6px solid var(--azul)}
+.categoria small{display:block;color:var(--roxo);margin-top:8px}
+.cartao{padding:12px;color:var(--vinho)}
+.foto{height:160px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:10px}
+.resumo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.resumo span{background:var(--cinza);border-radius:20px;padding:6px;font-size:.8rem}
+.resumo b{display:block;font-size:1rem}
+#janela{margin:auto;width:92%;max-width:720px;max-height:88vh;border:0;border-radius:16px;padding:24px}
+#janela::backdrop{background:#0008}
+#janela .corpo{overflow-x:auto}
+#janela h3,#impressao h3{color:var(--vinho);margin:14px 0 6px}
+#janela ul,#impressao ul{padding-left:20px}
+#janela table{width:100%;border-collapse:collapse}
+#janela td,#janela th{padding:6px;border-bottom:1px solid #ddd}
+.fechar{float:right;border:0;background:none;font-size:1.5rem;cursor:pointer}
+.botao{background:var(--vinho);color:var(--branco);border:0;border-radius:30px;padding:10px 20px;cursor:pointer}
+.aviso{font-style:italic;margin:8px 0}
+footer{background:var(--vinho);color:var(--branco);padding:36px 5% 16px}
+.rodape{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.rodape a{display:block;color:var(--azul);text-decoration:none;margin:5px 0}
+.direitos{text-align:center;margin-top:20px;font-size:.85rem}
+#impressao{display:none}
+@media print{body>*:not(#impressao){display:none!important}#impressao{display:block;padding:20px}}
