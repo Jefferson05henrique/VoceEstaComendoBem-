@@ -1,85 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Você Esta Comendo Bem?</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Você Esta Comendo Bem?</title>
 
-    <link rel="stylesheet" href="css/style.css">
-</head>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
 
-<body>
+    <body>
+        <header>
+            <h1>Você Esta Comendo Bem?</h1>
 
-    <header>
-        <h1>Você Esta Comendo Bem?</h1>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="alimentos.html">Alimentos</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="substituicoes.html">Substituições</a>
+                <a href="#">Estudos</a>
+            </nav>
+        </header>
 
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="alimentos.html">Alimentos</a>
-            <a href="cardapio.html">Cardápio</a>
-            <a href="substituicoes.html">Substituições</a>
-            <a href="#">Estudos</a>
-        </nav>
-    </header>
+        <main>
+            <section class="hero">
+                <h2>Conheça Melhor os Alimentos que fazem parte da sua alimentação</h2>
 
-    <main>
+                <p>
+                    Pesquise Alimentos, consulte informações nutricionais, compare opções e monte
+                    seus cardápios
+                </p>
 
-        <section class="hero">
-            
-            <h2>Conheça Melhor os Alimentos que fazem parte da sua alimentação</h2>
+                <!-- list = lista de opções para o campo de busca -->
+                <div class="busca">
+                    <input
+                        type="text"
+                        placeholder="Digite o nome de um alimento ..."
+                        id="campoBusca"
+                        list="listaAlimentos"
+                    />
 
-            <p>Pesquise Alimentos, consulte informações nutricionais, compare opções e monte seus cardápios</p>
+                    <!-- datalist = lista de opções para o campo de busca -->
+                    <datalist id="listaAlimentos">
+                        <option value="🍚 Arroz branco cozido"></option>
+                        <option value="🍌 Banana prata"></option>
+                        <option value="🥚 Ovo de galinha"></option>
+                    </datalist>
 
-            <!-- list = lista de opções para o campo de busca -->
-            <div class="busca">
-                <input type="text" placeholder="Digite o nome de um alimento ..." id="campoBusca" list="listaAlimentos">
+                    <button id="botao-detalhes">pesquisar</button>
+                </div>
+            </section>
 
-                <!-- datalist = lista de opções para o campo de busca -->
-                <datalist id="listaAlimentos">
-                    <option value="🍚 Arroz branco cozido"></option>
-                    <option value="🍌 Banana prata"></option>
-                    <option value="🥚 Ovo de galinha"></option>
-                </datalist>
+            <section class="secao">
+                <h2>Explore por categoria</h2>
+                <div class="grade" id="categorias"></div>
+            </section>
+            <section class="secao">
+                <h2>Cardápios padrão por objetivo</h2>
+                <p class="aviso">Exemplos educativos, não específicos para você.</p>
+                <div class="grade" id="cardapios"></div>
+            </section>
+        </main>
 
-                <button id="botao-detalhes">pesquisar</button>
-            </div>
+        <div id="modalDetalhes" class="modal">
+            <div class="modal-conteudo">
+                <button class="modal-fechar" id="fecharModal">✕</button>
 
-        </section>
+                <h2 id="modalNome">Nome do alimento</h2>
+                <span id="modalCategoria">Categoria</span>
 
-        <section class="secao"><h2>Explore por categoria</h2><div class="grade" id="categorias"></div></section>
-<section class="secao"><h2>Cardápios padrão por objetivo</h2><p class="aviso">Exemplos educativos, não específicos para você.</p><div class="grade" id="cardapios"></div></section>
-</main>
+                <h3>Informações por 100 g</h3>
 
-    <div id="modalDetalhes" class="modal">
-        <div class="modal-conteudo">
-            <button class="modal-fechar" id="fecharModal">✕</button>
-
-            <h2 id="modalNome">Nome do alimento</h2>
-            <span id="modalCategoria">Categoria</span>
-
-            <h3>Informações por 100 g</h3>
-
-            <div class="modal-nutrientes">
-                <p id="modalEnergia"></p>
-                <p id="modalProteina"></p>
-                <p id="modalCarboidrato"></p>
-                <p id="modalFibras"></p>
+                <div class="modal-nutrientes">
+                    <p id="modalEnergia"></p>
+                    <p id="modalProteina"></p>
+                    <p id="modalCarboidrato"></p>
+                    <p id="modalFibras"></p>
+                </div>
             </div>
         </div>
-    </div>
 
-    <footer>
-        <p>Você Está Comendo Bem? ° 2026</p>
-    </footer>
-    
-    <script src="js/dados.js"></script>
-    <script src="js/modalIndex.js"></script>
+        <footer>
+            <p>Você Está Comendo Bem? ° 2026</p>
+        </footer>
 
-<dialog id="janela"><button class="fechar" aria-label="Fechar">✕</button><div class="corpo"></div></dialog>
-<div id="impressao"></div>
-<script src="js/layout.js"></script>
-<script src="js/base.js"></script>
-<script src="js/inicio.js"></script>
-</body>
-
+        <dialog id="janela">
+            <button class="fechar" aria-label="Fechar">✕</button>
+            <div class="corpo"></div>
+        </dialog>
+        <div id="impressao"></div>
+        <script src="js/layout.js"></script>
+        <script src="js/inicio.js"></script>
+    </body>
 </html>
