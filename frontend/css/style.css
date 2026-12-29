@@ -1000,3 +1000,104 @@ footer{background:var(--vinho);color:var(--branco);padding:36px 5% 16px}
 .direitos{text-align:center;margin-top:20px;font-size:.85rem}
 #impressao{display:none}
 @media print{body>*:not(#impressao){display:none!important}#impressao{display:block;padding:20px}}
+
+/* ===== Filtros da página Alimentos ===== */
+.pagina{max-width:1320px;margin:auto;padding:56px 32px}
+.pagina>h2{color:var(--vinho);font-size:2rem;text-align:center}
+.sub{text-align:center;margin:8px 0 44px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:start}
+#filtros{display:flex;flex-direction:column;gap:22px}
+#filtros section{display:flex;flex-direction:column;gap:16px;background:var(--branco);padding:24px;border-radius:18px;box-shadow:0 4px 18px #0001}
+#filtros h3{color:var(--vinho);font-size:1.05rem;border-bottom:3px solid var(--azul);padding-bottom:8px}
+#filtros label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:bold}
+#filtros input,#filtros select{width:100%;box-sizing:border-box;padding:12px;border:2px solid #ddd;border-radius:10px;font:inherit}
+#filtros input:focus,#filtros select:focus{border-color:var(--roxo);outline:none}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.atalhos{display:flex;flex-wrap:wrap;gap:10px}
+.atalhos button{border:2px solid var(--roxo);background:none;color:var(--vinho);border-radius:30px;padding:8px 14px;cursor:pointer}
+.atalhos button:hover{background:var(--roxo);color:var(--branco)}
+.auto{position:relative}
+#sug{position:absolute;top:100%;left:0;right:0;z-index:3;list-style:none;margin:4px 0 0;padding:6px;background:var(--branco);border-radius:12px;box-shadow:0 10px 30px #0003;max-height:300px;overflow-y:auto}
+#sug button{width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:8px;cursor:pointer}
+#sug button:hover,#sug button:focus{background:var(--cinza);color:var(--roxo)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+#chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.layout .grade{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+.layout .cartao{padding:24px 18px}
+.layout .cartao h3{margin-bottom:8px}
+.botao[hidden]{display:none}
+/* Janela do alimento */
+#janela.janela-alimento{padding:0;max-width:640px;border-radius:22px}
+.janela-alimento .fechar{position:absolute;right:16px;top:12px;color:var(--branco)}
+.topo{background:linear-gradient(135deg,var(--vinho),var(--roxo));color:var(--branco);padding:32px 28px}
+.topo h2{margin:6px 0 16px}
+.topo input{width:80px;padding:8px;border:0;border-radius:20px;text-align:center}
+#dados{padding:24px 28px}
+.destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:24px}
+.destaques div{background:var(--cinza);border-bottom:4px solid var(--azul);border-radius:14px;padding:14px;text-align:center}
+.destaques b{display:block;font-size:1.5rem;color:var(--vinho)}
+.destaques span{font-size:.75rem}
+#dados details{border:1px solid #eee;border-radius:14px;padding:4px 16px;margin-bottom:12px}
+#dados summary{cursor:pointer;font-weight:bold;color:var(--vinho);padding:12px 0}
+.linha{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0}
+.linha small{text-align:right;color:#666}
+.trilho{height:8px;align-self:center;background:var(--cinza);border-radius:8px;overflow:hidden}
+.trilho div{height:100%;background:linear-gradient(90deg,var(--azul),var(--roxo))}
+.bio{background:#9d4edd18;border-radius:14px;padding:4px 16px 14px;margin:18px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.pagina{padding:32px 16px}}
+
+/* ===== Página Cardápio ===== */
+.periodos{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.periodos button{border:2px solid var(--vinho);background:var(--branco);color:var(--vinho);border-radius:30px;padding:14px 36px;font-weight:bold;cursor:pointer}
+.periodos button.ativo{background:var(--vinho);color:var(--branco)}
+.painel{background:var(--branco);border-radius:20px;padding:32px;margin-bottom:32px;box-shadow:0 4px 18px #0001}
+.painel h3{color:var(--vinho);margin-bottom:20px}
+.ferramentas{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.ferramentas .auto{flex:1}
+.ferramentas input{box-sizing:border-box;width:100%;padding:12px 16px;border:2px solid var(--azul);border-radius:30px;font:inherit}
+.ferramentas>input{width:auto;flex:1}
+#salvos{list-style:none;padding:0}
+#salvos li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eee}
+#salvos li span{flex:1}
+#impressao table{font-size:.7rem}
+
+/* ===== Página Substituições ===== */
+.sub-mes,#padroes{max-width:1100px;margin:28px auto;gap:28px}
+#padroes .cartao,.sub-mes .cartao{padding:24px;color:var(--vinho)}
+.cartao p{color:#333;margin:10px 0}
+.sub-mes .cartao p{margin:10px 0;font-size:.95rem}
+.marcas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.marcas span{font-size:.8rem;padding:6px 10px;border-radius:20px;background:var(--cinza)}
+.pro{color:#1b7f3a}.contra{color:#b3261e}.neutro{color:#555}
+.pagina>.grade{margin-bottom:48px}
+.dupla-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+#comparador label{display:flex;flex-direction:column;gap:6px;font-weight:bold;margin-bottom:12px}
+#comparador input{box-sizing:border-box;width:100%;padding:12px;border:2px solid var(--azul);border-radius:12px;font:inherit}
+.caixa{background:var(--cinza);border-radius:16px;padding:20px 28px;margin:16px 0}
+.linha-sub{display:grid;grid-template-columns:1.2fr 1fr 1fr 30px;gap:12px;padding:12px 4px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+
+/* Cores: verde = aumenta, vermelho = diminui, cinza = igual ou sem dado */
+.centro{text-align:center;margin-bottom:48px}
+.sobe{background:linear-gradient(135deg,#e3f8e8,#9fdcb0);color:#12502a}
+.desce{background:linear-gradient(135deg,#fde8e8,#f4a9a9);color:#7a1414}
+.igual{background:linear-gradient(135deg,#f6f6f6,#d5d5d5);color:#333}
+.marcas span.sobe{background:linear-gradient(135deg,#e3f8e8,#9fdcb0)}
+.marcas span.desce{background:linear-gradient(135deg,#fde8e8,#f4a9a9)}
+.alimento{background:linear-gradient(135deg,var(--vinho),var(--roxo));color:var(--branco);border-radius:18px;padding:22px;text-align:center;margin-top:24px}
+.alimento h4{margin:8px 0;font-size:1.1rem}
+.alimento b{font-size:1.6rem}
+.resumo-troca{margin:24px 0;line-height:1.8}
+.blocos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;align-items:start}
+.bloco{border-radius:18px;padding:20px}
+.bloco h4{margin-bottom:12px}
+.item{display:flex;flex-direction:column;gap:4px;background:#ffffffb3;border-radius:12px;padding:10px 14px;margin-top:10px}
+
+/* Prós e contras lado a lado */
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.lado{border-radius:18px;padding:22px;box-shadow:0 4px 14px #0001}
+.lado h4{font-size:1.2rem;margin-bottom:8px}
+.lado ul{list-style:none;padding:0;margin:0}
+.lado li{display:flex;align-items:center;gap:10px;background:#ffffffb3;border-radius:12px;padding:10px 12px;margin-top:10px}
+.lado i{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:bold}
+.lado.sobe i{background:#1b7f3a}.lado.desce i{background:#b3261e}
+@media(max-width:480px){.lados{gap:10px}.lado{padding:12px}.lado li{padding:8px;font-size:.85rem}.lado i{display:none}}
